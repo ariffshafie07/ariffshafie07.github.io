@@ -2,6 +2,7 @@
 <html lang="en" data-ms-title="MO.ARIFF AI Studio | Aplikasi Android rasmi">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://res.oa.opera.com 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-zYFkcQh90Us+x6lVpM1YU6UupyjBhufs+iXrgkssaKU='; connect-src 'self' https://*.oa.opera.com https://*.adx.opera.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MO.ARIFF AI Studio | Official Android apps</title>
 <meta name="description" content="MO.ARIFF AI Studio is a digital product studio. We design and build reliable Android apps for documents, business and everyday work. Official home of MO. SCANNER.">
@@ -35,9 +36,8 @@ try {
   }
 } catch (e) {}
 </script>
-<script src="/assets/js/site.js?v=w118" defer></script>
+<script src="/assets/js/site.js?v=w12" defer></script>
 <script src="/assets/js/w10.js?v=w117" defer></script>
-<meta name="monetag" content="e9209a88fe2634915bf7cdcb3ebc74d8">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -47,7 +47,7 @@ try {
 <link rel="stylesheet" href="/assets/css/w111.css?v=w117">
 <script src="/assets/js/w11.js?v=w118" defer></script>
 <script src="/assets/js/w111.js?v=w117" defer></script>
-<link rel="stylesheet" href="/assets/css/w114.css?v=w118">
+<link rel="stylesheet" href="/assets/css/w114.css?v=w12">
 <script src="/assets/js/w114.js?v=w118" defer></script>
 </head>
 <body>
@@ -561,7 +561,7 @@ try {
         </details>
         <details class="fold">
           <summary data-ms="Adakah iklan di laman ini?">Does this website show ads?</summary>
-          <div class="fold-body"><p data-ms="Di laman Cloudflare, iklan In-Page Push Monetag boleh muncul di halaman utama. Di kawasan yang memerlukan persetujuan, iklan menunggu pilihan anda. Anda boleh menukar pilihan melalui Tetapan kuki di kaki halaman.">On the Cloudflare site, Monetag In-Page Push ads can appear on the homepage. Where prior consent is required, ads wait for your choice. You can change your choice with Cookie settings in the footer.</p></div>
+          <div class="fold-body"><p data-ms="Selepas anda membenarkan kuki iklan, satu iklan paparan Opera boleh muncul pada halaman utama Cloudflare. Anda boleh menukar pilihan melalui Tetapan kuki di kaki halaman.">After you allow advertising cookies, one Opera display banner may appear on the Cloudflare homepage. You can change your choice in Cookie settings in the footer.</p></div>
         </details>
       </div>
     </div>
@@ -649,9 +649,12 @@ try {
 </dialog>
 
 <!-- W06 mock ad placeholder. Local testing only. Hidden when live ads are on. -->
-<div class="wrap" data-ad-slot hidden></div>
+<aside class="opera-banner" data-opera-banner hidden aria-labelledby="opera-ad-label">
+  <span id="opera-ad-label" data-ms="Iklan">Advertisement</span>
+  <ins class="adsbyopera" data-adx-slot="s16311658584896" data-adx-width="320" data-adx-height="50"></ins>
+</aside>
 
-<!-- W09-COOKIE compact bilingual cookie banner. Non-blocking.
+<!-- Bilingual cookie choices. Non-blocking.
      Shows only where prior consent is mandatory (Cloudflare country)
      and no choice is saved. In automatic regions it stays hidden
      and the footer "Cookie settings" link still opens the panel. -->
@@ -659,7 +662,7 @@ try {
   <div class="wrap consent-row">
     <p class="consent-text">
       <strong data-ms="Kuki di laman web ini">Cookies on this website</strong>
-      <span data-ms="Kami menggunakan kuki iklan daripada Monetag di halaman utama sahaja untuk menyampaikan dan mengukur iklan. Kuki ini mungkin memproses alamat IP dan butiran pelayar atau peranti anda. Laman tetap berfungsi tanpa kuki iklan.">We use advertising cookies from Monetag on the homepage only to deliver and measure ads. These cookies may process your IP address and browser or device details. The site still works without advertising cookies.</span>
+      <span data-ms="Kami menggunakan kuki iklan daripada Opera di halaman utama sahaja untuk menyampaikan dan mengukur iklan. Kuki ini mungkin memproses alamat IP dan butiran pelayar atau peranti anda. Laman tetap berfungsi tanpa kuki iklan.">We use advertising cookies from Opera on the homepage only to deliver and measure ads. These cookies may process your IP address and browser or device details. The site still works without advertising cookies.</span>
       <a href="/apps/mo-scanner/privacy/" data-ms="Dasar Privasi">Privacy Policy</a>
     </p>
     <div class="consent-actions">
@@ -675,7 +678,7 @@ try {
       </label>
       <label class="cookie-row">
         <input type="checkbox" data-cookie-ads>
-        <span><span data-ms="Kuki iklan (Monetag)">Advertising cookies (Monetag)</span></span>
+        <span><span data-ms="Kuki iklan (Opera)">Advertising cookies (Opera)</span></span>
       </label>
       <div class="consent-actions">
         <button type="button" class="btn btn-ghost" data-cookie-save data-ms="Simpan pilihan">Save my choice</button>

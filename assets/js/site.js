@@ -20,211 +20,98 @@
   };
   window.MOARIFF_RELEASE = RELEASE;
 
-  /* ---------------------------------------------------------------
-     Monetag advertising (W06/W07/W09). ONE switch for the whole site.
-     Zone 12469359 was confirmed by the owner in the Monetag
-     dashboard on 11 Dec 2026: In-Page Push ("Incredible tag").
-     It is NOT Multitag. Zones 12469367 and 12469358 are Direct
-     Links and stay disabled.
-
-     W09 activation state (11 Dec 2026):
-       1. This site runs on the new Cloudflare Pages host.
-       2. The Cloudflare domain is registered and verified as a
-          NEW site in Monetag, with its own In-Page Push zone.
-          Zone 12469359 belongs to the github.io site. Do not
-          run it on the new domain without Monetag approval.
-       3. The owner sets `approvedAdHosts` to the verified
-          Cloudflare hostname(s) only.
-       4. The visitor accepts the bilingual consent banner.
-     GitHub Pages stays live for the APK privacy, update-feed,
-     support, and app-ads.txt URLs. Live ads never run there.
-     When enabled, ads load only on the homepage, only outside
-     an iframe, and never on install, privacy, support,
-     download, or checkout flows.
-     --------------------------------------------------------------- */
-  var ADS = {
-    adsEnabled: true,
-    mockAds: false,
-    zoneId: "12469556",
-    approvedAdHosts: ["moariff-ai.pages.dev"],
-    /* W09-AUTO (11 Dec 2026): ads load automatically where the law
-       allows it. The consent banner shows, and ads wait for an
-       explicit "accepted", only in regions where prior consent is
-       mandatory (Monetag Publisher Agreement Section 9: EU opt-in;
-       extended here to EEA/UK/Switzerland). An explicit "declined"
-       saved by the visitor is always honoured and never overridden.
-       Malaysia (PDPA): no cookie-specific opt-in rule; the privacy
-       page gives notice and the footer withdraw control gives the
-       choice, so ads run automatically for Malaysian visitors. */
-    consentEnabled: true,
-    autoLoadWhereAllowed: true,
-    /* ISO country codes where prior consent is mandatory.
-       Detection uses the Cloudflare country signal (/cdn-cgi/trace),
-       not browser language/timezone. Unknown country = consent
-       required (safe default). */
-    consentRequiredCountries: ["DE","FR","IT","ES","NL","BE","PL","SE","AT","DK","FI","IE","PT","CZ","HU","RO","BG","GR","HR","SK","SI","LT","LV","EE","LU","MT","CY","GB","UK","CH","NO","IS","LI"],
-    countryTraceUrl: "/cdn-cgi/trace",
-    consentKey: "moariff-ad-consent",
-    directLinksEnabled: false,
-    directLinks: [
-      "https://uplcm.com/4/12469367",
-      "https://uplcm.com/4/12469358"
-    ]
-  };
-  window.MOARIFF_ADS = ADS;
-
-  /* Original Monetag code for zone 12469556 (W09, owner-supplied). Do not edit this line. */
-  /* Original Monetag loader code, unchanged. It is inserted with
-     createElement + textContent (W09-FIX): a script set through
-     innerHTML never runs in a browser, so the loader must be built
-     as a real script element. The code inside is word for word the
-     owner-supplied Monetag code. */
-  var MONETAG_LOADER = "(function(s){s.dataset.zone='12469556',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))";
-
-  function storedChoice() {
-    try { return localStorage.getItem(ADS.consentKey); }
-    catch (e) { return null; }
-  }
-
-  function consentGiven() {
-    return storedChoice() === "accepted";
-  }
-
-  /* Country signal from Cloudflare (W09-GEO). The trace endpoint
-     replies with "loc=XX" (ISO country code) for the visitor's
-     connection. Until the country is known, consent is required:
-     no banner yet, no ads yet. If the trace fails or the country
-     is missing/unknown, consent stays required (safe default).
-     A saved "declined" always blocks ads. A saved "accepted"
-     always allows ads. With no saved choice, ads load automatically
-     only when the known country is not on the consent-required
-     list. No consent is ever written except by a visitor click. */
-  var visitorCountry = null; /* null = not known yet */
-  var countryKnown = false;
-
-  function consentRequiredHere() {
-    if (!countryKnown || !visitorCountry) return true;
-    return ADS.consentRequiredCountries.indexOf(visitorCountry) !== -1;
-  }
-
-  function adsAllowed() {
-    var choice = storedChoice();
-    if (choice === "declined") return false;
-    if (choice === "accepted") return true;
-    if (!ADS.autoLoadWhereAllowed) return false;
-    if (!countryKnown || !visitorCountry) return false;
-    return !consentRequiredHere();
-  }
-
-  function whenCountryKnown(cb) {
-    var done = false;
-    function finish(cc) {
-      if (done) return;
-      done = true;
-      if (cc) visitorCountry = cc.toUpperCase();
-      countryKnown = true;
-      cb();
-    }
-    try {
-      fetch(ADS.countryTraceUrl, { credentials: "omit" })
-        .then(function (r) { return r.text(); })
-        .then(function (t) {
-          var m = /(?:^|\n)loc=([A-Z]{2})/i.exec(t || "");
-          finish(m ? m[1] : null);
-        })
-        .catch(function () { finish(null); });
-    } catch (e) { finish(null); }
-    /* Hard stop: if the trace hangs, treat country as unknown. */
-    setTimeout(function () { finish(null); }, 2500);
-  }
-
-  function setupConsent() {
-    if (!ADS.consentEnabled) return;
-
-    /* Cookie settings (footer). Opens the banner panel so the
-       visitor can change the choice at any time. In automatic
-       regions the chosen state starts from the current choice;
-       turning advertising cookies off saves "declined". */
-    document.querySelectorAll("[data-consent-withdraw]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var b = document.querySelector("[data-consent]");
-        if (!b) return;
-        var panel = b.querySelector("[data-cookie-panel]");
-        var adsBox = b.querySelector("[data-cookie-ads]");
-        if (adsBox) adsBox.checked = storedChoice() === "accepted";
-        b.hidden = false;
-        if (panel) panel.hidden = false;
-        b.scrollIntoView({ block: "end" });
-      });
-    });
-
+  function setupWebsiteAdvertising() {
+    var settingsButtons = document.querySelectorAll("[data-consent-withdraw]");
+    var banner = document.querySelector("[data-opera-banner]");
     var box = document.querySelector("[data-consent]");
-    if (!box) return;
-    var stored = storedChoice();
-    if (stored) box.hidden = true;
-    /* No saved choice: wait for the Cloudflare country, then show
-       the banner only where prior consent is mandatory. Unknown
-       country counts as mandatory. Elsewhere the banner stays
-       hidden and ads load automatically. */
-    whenCountryKnown(function () {
-      if (storedChoice() || (box.querySelector("[data-cookie-panel]") && !box.querySelector("[data-cookie-panel]").hidden)) return;
-      box.hidden = !consentRequiredHere();
-    });
-    box.hidden = true;
-    var panel = box.querySelector("[data-cookie-panel]");
-    var adsBox = box.querySelector("[data-cookie-ads]");
-    box.querySelectorAll("[data-cookie-settings]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        if (adsBox) adsBox.checked = storedChoice() === "accepted";
-        if (panel) panel.hidden = !panel.hidden;
-      });
-    });
-    box.querySelectorAll("[data-cookie-save]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var choice = adsBox && adsBox.checked ? "accepted" : "declined";
-        try { localStorage.setItem(ADS.consentKey, choice); } catch (e) { /* private mode */ }
-        box.hidden = true;
-        window.location.reload();
-      });
-    });
-    box.querySelectorAll("[data-consent-choice]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var choice = btn.getAttribute("data-consent-choice");
-        try { localStorage.setItem(ADS.consentKey, choice); } catch (e) { /* private mode */ }
-        box.hidden = true;
-        if (choice === "accepted" && storedChoice() === choice) setupAds();
-        else if (choice === "declined" && storedChoice() === choice && window.moariffZone12469556Started) window.location.reload();
-      });
-    });
-  }
-
-  function setupAds() {
-    var slots = document.querySelectorAll("[data-ad-slot]");
-    if (!slots.length) return;
-
-    var path = window.location.pathname;
-    var blockedPath = path !== "/" || !/^$|^#(?:home|main)$/.test(location.hash) || /\/(install|privacy|support)(\/|$)/.test(path) || path.indexOf("download") !== -1;
-    var inIframe = window.self !== window.top;
-
-    var hostApproved = ADS.approvedAdHosts.indexOf(window.location.hostname) !== -1;
-
-    if (ADS.adsEnabled && hostApproved && adsAllowed() && !blockedPath && !inIframe) {
-      if (window.moariffZone12469556Started || document.querySelector('script[data-zone="12469556"]')) return;
-      window.moariffZone12469556Started = true;
-      var loader = document.createElement("script");
-      loader.textContent = MONETAG_LOADER;
-      document.head.appendChild(loader);
-      [].forEach.call(slots, function (slot) { slot.hidden = true; });
+    if (!banner || !box || location.protocol !== "https:" ||
+        location.hostname !== "moariff-ai.pages.dev" || location.pathname !== "/" ||
+        window.self !== window.top) {
+      settingsButtons.forEach(function (button) { button.hidden = true; });
       return;
     }
 
-    /* Mock ads for local layout testing only. No network request. */
-    if (ADS.mockAds && !blockedPath) {
-      [].forEach.call(slots, function (slot) {
-        slot.hidden = false;
-        slot.setAttribute("aria-hidden", "true");
-      });
+    var key = "moariff-opera-consent-v1";
+    var panel = box.querySelector("[data-cookie-panel]");
+    var adsBox = box.querySelector("[data-cookie-ads]");
+    var slot = banner.querySelector(".adsbyopera");
+    var started = false;
+    var failed = false;
+    var timedOut = false;
+    var localChoice = null;
+
+    function choice() {
+      if (localChoice) return localChoice;
+      try {
+        return localStorage.getItem(key) ||
+          (localStorage.getItem("moariff-ad-consent") === "declined" ? "declined" : null);
+      } catch (e) { return null; }
     }
+
+    function render() {
+      var eligible = choice() === "accepted" && navigator.onLine &&
+        document.documentElement.clientWidth >= 320 &&
+        document.documentElement.dataset.w114View === "home" &&
+        !document.documentElement.classList.contains("intro-pending");
+      banner.hidden = !eligible || failed || (timedOut && !slot.children.length);
+      if (!eligible || started) return;
+
+      started = true;
+      var loader = document.createElement("script");
+      loader.async = true;
+      loader.src = "https://res.oa.opera.com/x/oa.js";
+      loader.addEventListener("error", function () { failed = true; render(); }, { once: true });
+      new MutationObserver(render).observe(slot, { childList: true });
+      (window.adsbyopera = window.adsbyopera || []).push({});
+      document.head.appendChild(loader);
+      setTimeout(function () { timedOut = true; render(); }, 8000);
+    }
+
+    function closeWith(value) {
+      localChoice = value;
+      var saved = false;
+      try { localStorage.setItem(key, value); saved = true; } catch (e) { /* session only */ }
+      box.hidden = true;
+      panel.hidden = true;
+      render();
+      if (value === "declined" && started) {
+        if (window.adsbyopera) window.adsbyopera.pauseAdRequests = true;
+        if (saved) location.reload();
+      }
+    }
+
+    box.hidden = !!choice();
+    settingsButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        adsBox.checked = choice() === "accepted";
+        box.hidden = false;
+        panel.hidden = false;
+        box.scrollIntoView({ block: "end" });
+      });
+    });
+    box.querySelector("[data-cookie-settings]").addEventListener("click", function () {
+      adsBox.checked = choice() === "accepted";
+      panel.hidden = !panel.hidden;
+    });
+    box.querySelector("[data-cookie-save]").addEventListener("click", function () {
+      closeWith(adsBox.checked ? "accepted" : "declined");
+    });
+    box.querySelectorAll("[data-consent-choice]").forEach(function (button) {
+      button.addEventListener("click", function () { closeWith(button.getAttribute("data-consent-choice")); });
+    });
+    ["resize", "online", "offline", "pageshow"].forEach(function (event) {
+      window.addEventListener(event, render);
+    });
+    window.addEventListener("storage", function (event) {
+      if (event.key !== key && event.key !== null) return;
+      localChoice = null;
+      if (choice() !== "accepted" && started) location.reload();
+      else { box.hidden = !!choice(); render(); }
+    });
+    new MutationObserver(render).observe(document.documentElement, {
+      attributes: true, attributeFilter: ["data-w114-view", "class"]
+    });
+    render();
   }
 
   var STORE_KEY = "moariff-lang";
@@ -428,8 +315,7 @@
     setupGallery();
     setupCopyHash();
     setupYear();
-    setupConsent();
-    whenCountryKnown(function () { setupAds(); });
+    setupWebsiteAdvertising();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

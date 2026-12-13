@@ -2,7 +2,7 @@
    Safe, versioned cache for first-party static content only.
    Never caches: advertisements, ad scripts, consent choices, country
    detection, or third-party tracking. Bump VERSION to invalidate. */
-var VERSION = "moariff-w11-v8";
+var VERSION = "moariff-w12-v1";
 var STATIC_CACHE = VERSION + "-static";
 var RUNTIME_CACHE = VERSION + "-runtime";
 
@@ -25,7 +25,7 @@ var CORE = [
   "/assets/css/w10.css?v=w117",
   "/assets/css/w11.css?v=w117",
   "/assets/css/w111.css?v=w117",
-  "/assets/js/site.js?v=w118",
+  "/assets/js/site.js?v=w12",
   "/assets/js/w10.js?v=w117",
   "/assets/js/w11.js?v=w118",
   "/assets/js/w111.js?v=w117",
@@ -39,7 +39,7 @@ var CORE = [
   "/assets/img/mo-ariff-favicon-32.png",
   "/assets/img/mo-scanner-icon-512.png",
   "/assets/js/w114.js?v=w118",
-  "/assets/css/w114.css?v=w118",
+  "/assets/css/w114.css?v=w12",
   "/assets/img/mo-scanner-icon-256.png",
   "/manifest.webmanifest"
 ];
@@ -74,7 +74,7 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (key) {
-        if (key.indexOf(VERSION) === -1) return caches.delete(key);
+        if (/^moariff-w\d/.test(key) && key !== STATIC_CACHE && key !== RUNTIME_CACHE) return caches.delete(key);
         return null;
       }));
     }).then(function () {
@@ -96,7 +96,14 @@ self.addEventListener("fetch", function (event) {
   var url;
   try { url = new URL(request.url); } catch (e) { return; }
 
-  /* Never touch ads, consent, country detection, or tracking. */
+  // Block the retired providers for any still-open page controlled by this worker.
+  if (/(^|\.)(nap5k\.com|uplcm\.com|monetag\.com)$/.test(url.hostname)) {
+    event.respondWith(Response.error());
+    return;
+  }
+
+  // Advertising assets and authorization files bypass the PWA cache.
+  if (url.pathname === "/ads.txt" || url.pathname === "/app-ads.txt") return;
   if (url.origin !== self.location.origin) return;
   if (blocked(url)) return;
   if (request.headers.has("x-moariff-no-cache")) return;
@@ -104,7 +111,7 @@ self.addEventListener("fetch", function (event) {
   /* Pages: network-first, then cache, then offline page. */
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request).then(function (response) {
+      fetch(request, { cache: "no-cache" }).then(function (response) {
         if (response && response.ok) {
           var copy = response.clone();
           caches.open(RUNTIME_CACHE).then(function (cache) { cache.put(request, copy); });

@@ -1,8 +1,3 @@
-/* MO.ARIFF AI Studio — Cloudflare Pages headers (W07).
-   GitHub Pages ignores this file. Publish the same site/ folder to Cloudflare Pages.
-   W09: live Monetag In-Page Push (zone 12469556) runs only on moariff-ai.pages.dev after visitor consent. See site/assets/js/site.js.
-*/
-
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -13,9 +8,6 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
-/*.js
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://nap5k.com https://*.nap5k.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://nap5k.com https://*.nap5k.com https://uplcm.com; object-src 'none'; worker-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
-
 /*.css
   Cache-Control: public, max-age=86400
 
@@ -25,3 +17,14 @@
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate
   Service-Worker-Allowed: /
+
+/
+  Cache-Control: no-cache
+
+/ads.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+
+/app-ads.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
