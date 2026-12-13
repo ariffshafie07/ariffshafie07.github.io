@@ -1,0 +1,82 @@
+/* MO.ARIFF AI Studio — W11.3 Silver Magic Interaction System.
+   Lightweight silver / purple / cyan effects. Loaded last in <head>.
+   Layers are position:fixed, pointer-events:none, and clipped to the
+   viewport, so they can never block a tap or push the page sideways.
+   No effect is applied inside advertising slots or consent controls. */
+
+.magic-layer {
+  position: fixed; inset: 0; z-index: 80; pointer-events: none;
+  overflow: hidden; contain: strict;
+}
+.magic-layer canvas { position: absolute; inset: 0; display: block; }
+
+.magic-spark {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.95), rgba(196,181,253,.45) 55%, transparent 72%);
+  box-shadow: 0 0 10px rgba(196,181,253,.55);
+  animation: magic-spark .55s ease-out both;
+  will-change: transform, opacity;
+}
+@keyframes magic-spark {
+  from { opacity: .95; transform: translate3d(0,0,0) scale(1); }
+  to   { opacity: 0; transform: translate3d(var(--sx, 0px), var(--sy, -14px), 0) scale(.25); }
+}
+
+.magic-ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(233,238,248,.85);
+  background: radial-gradient(circle, rgba(196,181,253,.5), rgba(103,232,249,.18) 52%, transparent 72%);
+  box-shadow: 0 0 26px rgba(196,181,253,.6), inset 0 0 18px rgba(233,238,248,.4);
+  animation: magic-ripple .6s ease-out both;
+  will-change: transform, opacity;
+}
+.magic-ripple.wide { animation-duration: .68s; }
+@keyframes magic-ripple {
+  from { opacity: .95; transform: translate(-50%,-50%) scale(.14); }
+  to   { opacity: 0; transform: translate(-50%,-50%) scale(1); }
+}
+
+.magic-cursor {
+  position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(233,238,248,.5), rgba(196,181,253,.22) 48%, transparent 70%);
+  mix-blend-mode: screen;
+  transition: opacity .3s ease;
+  will-change: transform;
+}
+.magic-cursor.on { opacity: 1; }
+.magic-cursor.hot {
+  background: radial-gradient(circle, rgba(255,255,255,.85), rgba(196,181,253,.4) 45%, transparent 70%);
+}
+
+
+/* W11.3 finger trail: a bright silver light that follows a sliding
+   finger during native scroll, with metallic sparks that fade over
+   about 1 second. Effects only; the layer never blocks touch or
+   scrolling. */
+.magic-finger-glow {
+  position: absolute; left: 0; top: 0; width: 76px; height: 76px; margin: -38px 0 0 -38px;
+  border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(255,255,255,.9), rgba(233,238,248,.55) 34%, rgba(196,181,253,.3) 55%, transparent 72%);
+  box-shadow: 0 0 34px rgba(196,181,253,.75), 0 0 12px rgba(255,255,255,.7);
+  mix-blend-mode: screen;
+  transition: opacity .18s ease;
+  will-change: transform;
+}
+.magic-finger-glow.on { opacity: 1; }
+.magic-trail {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,1), rgba(233,238,248,.8) 38%, rgba(196,181,253,.5) 62%, rgba(103,232,249,.18) 80%, transparent 88%);
+  box-shadow: 0 0 16px rgba(196,181,253,.85), 0 0 6px rgba(255,255,255,.8);
+  animation: magic-trail 1s ease-out both;
+  will-change: transform, opacity;
+}
+@keyframes magic-trail {
+  from { opacity: .95; transform: translate3d(0,0,0) scale(1); }
+  to   { opacity: 0; transform: translate3d(var(--fx, 0px), var(--fy, -10px), 0) scale(.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magic-layer, .magic-spark, .magic-ripple, .magic-cursor, .magic-finger-glow, .magic-trail { display: none !important; }
+}
+@media print { .magic-layer { display: none !important; } }

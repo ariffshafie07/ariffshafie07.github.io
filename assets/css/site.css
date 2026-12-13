@@ -484,3 +484,44 @@ dialog.shot-dialog::backdrop { background: rgba(3, 5, 12, .82); backdrop-filter:
   body::before, body::after, .site-header, .site-footer, .actions, .download { display: none; }
   body { background: #fff; color: #111; }
 }
+
+/* W09-FIX: a hidden element stays hidden even inside a styled wrapper. */
+[hidden] { display: none !important; }
+@media print { [data-ad-slot] { display: none !important; } }
+
+/* W09-COOKIE compact cookie consent banner. Brand: purple/cyan/silver. */
+.consent-banner {
+  position: sticky; bottom: 0; z-index: 40;
+  background: linear-gradient(90deg, rgba(139, 92, 246, .14), rgba(9, 11, 22, .97) 30%, rgba(34, 211, 238, .10));
+  border-top: 1px solid rgba(139, 92, 246, .45);
+  backdrop-filter: blur(12px);
+}
+.consent-banner[hidden] { display: none !important; }
+.consent-row {
+  display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between;
+  padding: .6rem 0;
+}
+.consent-text { margin: 0; font-size: .85rem; line-height: 1.45; flex: 1 1 320px; }
+.consent-text strong { color: var(--silver); }
+.consent-text a { color: var(--cyan-soft, #67e8f9); text-decoration: underline; white-space: nowrap; }
+.consent-actions { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.consent-actions .btn { padding: .42rem .9rem; font-size: .85rem; }
+.cookie-panel {
+  flex-basis: 100%; border-top: 1px solid rgba(255, 255, 255, .12);
+  padding-top: .55rem; display: flex; flex-direction: column; gap: .4rem;
+}
+.cookie-panel[hidden] { display: none !important; }
+.cookie-panel-title { margin: 0; font-size: .9rem; }
+.cookie-row { display: flex; gap: .5rem; align-items: center; font-size: .88rem; cursor: pointer; }
+.cookie-row input { accent-color: var(--purple); width: 1.05rem; height: 1.05rem; }
+@media (max-width: 720px) {
+  .consent-actions .btn { flex: 1; }
+}
+@media print { .consent-banner { display: none !important; } }
+
+/* W09 withdraw-ad-consent button in the footer. */
+.footer-link-btn {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font: inherit; color: var(--muted, #aab); text-decoration: underline;
+}
+.footer-link-btn:hover, .footer-link-btn:focus-visible { color: var(--silver, #fff); }

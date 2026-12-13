@@ -1,0 +1,26 @@
+{
+  "name": "MO.ARIFF AI Studio",
+  "short_name": "MO.ARIFF",
+  "description": "Cinematic marketing. Powered by AI. Official Android apps from MO.ARIFF AI Studio.",
+  "lang": "en",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05070f",
+  "theme_color": "#05070f",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "/assets/img/mo-ariff-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/mo-ariff-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/mo-ariff-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Apps", "short_name": "Apps", "url": "/#apps", "icons": [{ "src": "/assets/img/mo-ariff-icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Search", "short_name": "Search", "url": "/?open-search=1", "icons": [{ "src": "/assets/img/mo-ariff-icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Assistant", "short_name": "Assistant", "url": "/?open-assistant=1", "icons": [{ "src": "/assets/img/mo-ariff-icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Support", "short_name": "Support", "url": "/support/", "icons": [{ "src": "/assets/img/mo-ariff-icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

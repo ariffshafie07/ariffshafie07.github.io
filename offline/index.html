@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Offline | MO.ARIFF AI Studio</title>
+<meta name="description" content="You are offline. Pages you have visited before are still available.">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="/assets/img/mo-ariff-favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/mo-ariff-touch-180.png">
+<link rel="stylesheet" href="/assets/css/site.css?v=w09cookie1">
+<link rel="stylesheet" href="/assets/css/w11.css?v=w117">
+</head>
+<body>
+<main class="offline-wrap">
+  <img src="/assets/img/mo-ariff-logo-256.png" alt="" width="96" height="96">
+  <h1>MO.ARIFF AI Studio</h1>
+  <p class="offline-tag">Cinematic marketing. Powered by AI.</p>
+  <p data-offline-note>You are offline right now. Pages you opened before are still available on this device. Search, the assistant and downloads need an internet connection.</p>
+  <p><a class="btn btn-primary" href="/">Open the home page</a></p>
+  <p><a class="btn btn-ghost" href="/apps/">Open the apps page</a> <a class="btn btn-ghost" href="/support/">Open support</a></p>
+  <p class="offline-hint">When your connection returns, this notice closes by itself.</p>
+</main>
+<script>
+(function () {
+  var noted = {};
+  try { noted = JSON.parse(localStorage.getItem("moariff-lang") || '"en"'); } catch (e) {}
+  var lang = "en";
+  try {
+    var v = localStorage.getItem("moariff-lang");
+    if (v === "ms") lang = "ms";
+  } catch (e) {}
+  if (lang === "ms") {
+    document.documentElement.lang = "ms";
+    var n = document.querySelector("[data-offline-note]");
+    if (n) n.textContent = "Anda sedang di luar talian. Halaman yang pernah anda buka masih tersedia pada peranti ini. Carian, pembantu dan muat turun memerlukan sambungan internet.";
+    document.title = "Di luar talian | MO.ARIFF AI Studio";
+  }
+  window.addEventListener("online", function () { location.href = "/"; });
+})();
+</script>
+</body>
+</html>

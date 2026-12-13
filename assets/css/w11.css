@@ -1,0 +1,374 @@
+/* MO.ARIFF AI Studio — W11 smart PWA layer.
+   Install prompt, universal search, app-style bottom navigation,
+   offline status, and update notice. Loaded after w10.css. */
+
+:root {
+  --w11-nav-h: 62px;
+  --w11-safe: env(safe-area-inset-bottom, 0px);
+  --w11-glass: rgba(9, 12, 22, .86);
+}
+
+/* Installed as an app: hide every install prompt. */
+html.pwa-installed [data-install-open],
+html.pwa-installed [data-install-section-link] { display: none !important; }
+
+/* Header search and install buttons */
+.head-actions { display: flex; align-items: center; gap: .5rem; }
+.icon-btn {
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  cursor: pointer; color: var(--silver); font: inherit;
+  background: var(--w11-glass); border: 1px solid var(--line-strong);
+  backdrop-filter: blur(8px); transition: transform .15s, border-color .2s;
+}
+.icon-btn:hover { border-color: var(--cyan); }
+.icon-btn:active { transform: scale(.92); }
+.install-btn {
+  display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; font: inherit;
+  font-size: .85rem; font-weight: 600; color: #05070f; border: 0; border-radius: 999px;
+  padding: .55rem 1rem; background: linear-gradient(135deg, var(--purple-soft), var(--cyan));
+  box-shadow: 0 8px 22px rgba(34, 211, 238, .25); transition: transform .15s, filter .15s;
+}
+.install-btn:hover { filter: brightness(1.07); }
+.install-btn:active { transform: scale(.95); }
+.install-btn svg { flex: none; }
+
+/* ---------------- Install section (homepage) ---------------- */
+.install-panel { display: grid; gap: 1rem; }
+.install-panel h3 { margin: 0 0 .4rem; font-size: 1.35rem; }
+.install-steps { margin: 0; padding-left: 1.3rem; display: grid; gap: .35rem; color: var(--silver-2); }
+.install-status { color: var(--cyan-soft); font-weight: 600; margin: 0; }
+
+/* ---------------- Bottom navigation (mobile and tablet) ---------------- */
+.bottom-nav {
+  display: none;
+}
+@media (max-width: 860px) {
+  .bottom-nav {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    align-items: stretch; justify-content: space-around;
+    padding: .4rem .35rem calc(.35rem + var(--w11-safe));
+    background: linear-gradient(180deg, rgba(9, 12, 22, .72), rgba(7, 10, 20, .94));
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+  body { padding-bottom: calc(var(--w11-nav-h) + var(--w11-safe)); }
+  .consent-banner { bottom: calc(var(--w11-nav-h) + var(--w11-safe)); }
+  .chat-fab { bottom: calc(var(--w11-nav-h) + var(--w11-safe) + .7rem); }
+  .to-top { bottom: calc(var(--w11-nav-h) + var(--w11-safe) + 4.6rem); }
+  .chat { bottom: calc(var(--w11-nav-h) + var(--w11-safe) + 4.4rem); }
+  body.consent-open .chat-fab { bottom: calc(var(--w11-nav-h) + var(--w11-safe) + 5.2rem); }
+  body.consent-open .to-top { bottom: calc(var(--w11-nav-h) + var(--w11-safe) + 9.2rem); }
+}
+.bn-tab {
+  position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: .45rem .2rem .3rem; border-radius: 14px; border: 0; background: transparent;
+  color: var(--muted); font: inherit; font-size: .68rem; font-weight: 600; letter-spacing: .02em;
+  text-decoration: none; cursor: pointer; transition: color .2s, transform .12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.bn-tab svg { width: 22px; height: 22px; }
+.bn-tab:active { transform: scale(.9); }
+.bn-tab.is-active { color: var(--silver); }
+.bn-tab.is-active::after {
+  content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 22px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+  box-shadow: 0 0 10px rgba(34, 211, 238, .7);
+  animation: bn-dot .3s var(--ease);
+}
+@keyframes bn-dot { from { width: 4px; opacity: 0; } to { width: 22px; opacity: 1; } }
+
+/* ---------------- More sheet ---------------- */
+.sheet-backdrop {
+  position: fixed; inset: 0; z-index: 68; background: rgba(3, 5, 12, .62);
+  opacity: 0; pointer-events: none; transition: opacity .22s;
+}
+.sheet-backdrop.show { opacity: 1; pointer-events: auto; }
+.more-sheet {
+  position: fixed; left: 50%; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  bottom: calc(var(--w11-nav-h) + var(--w11-safe) + .8rem); z-index: 69;
+  width: min(420px, calc(100vw - 1.6rem));
+  background: rgba(8, 11, 21, .97); border: 1px solid var(--line-strong); border-radius: 22px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .6); padding: .7rem;
+  transition: opacity .22s, transform .22s var(--ease);
+}
+.more-sheet.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.more-sheet h2 { margin: .2rem .5rem .6rem; font-size: 1rem; }
+.more-list { display: grid; gap: .25rem; }
+.more-item {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  padding: .75rem .8rem; border-radius: 14px; color: var(--silver); text-decoration: none;
+  font: inherit; font-size: .95rem; background: transparent; border: 0; cursor: pointer; text-align: left;
+}
+.more-item:hover { background: rgba(255, 255, 255, .06); }
+.more-item:active { transform: scale(.98); }
+.more-item .chev { color: var(--muted); }
+
+/* ---------------- Universal search overlay ---------------- */
+.search-overlay {
+  position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column;
+  background: rgba(4, 6, 13, .92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.search-overlay.show { opacity: 1; pointer-events: auto; }
+.search-overlay[hidden] { display: none !important; }
+.search-bar {
+  display: flex; align-items: center; gap: .6rem;
+  padding: calc(.8rem + env(safe-area-inset-top, 0px)) 1rem .8rem;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(139, 92, 246, .14), rgba(255, 255, 255, .02));
+}
+.search-field { flex: 1; display: flex; align-items: center; gap: .55rem; min-width: 0;
+  background: rgba(255, 255, 255, .06); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 .9rem; }
+.search-field:focus-within { border-color: var(--cyan); }
+.search-field input {
+  flex: 1; min-width: 0; border: 0; background: transparent; color: var(--silver);
+  font: inherit; font-size: 1.05rem; padding: .75rem 0; outline: none;
+}
+.search-field input::placeholder { color: var(--muted); }
+.search-close { flex: none; }
+.search-body { flex: 1; overflow-y: auto; padding: 1rem; -webkit-overflow-scrolling: touch; }
+.search-inner { width: min(720px, 100%); margin: 0 auto; display: grid; gap: 1.1rem; padding-bottom: 2rem; }
+.search-meta { color: var(--muted); font-size: .85rem; margin: 0; }
+.search-meta button { color: var(--cyan-soft); background: none; border: 0; font: inherit; cursor: pointer; text-decoration: underline; padding: 0; }
+.search-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.search-chips button {
+  font: inherit; font-size: .85rem; cursor: pointer; padding: .4rem .8rem; border-radius: 999px;
+  color: var(--cyan-soft); background: rgba(34, 211, 238, .08); border: 1px solid rgba(34, 211, 238, .3);
+}
+.search-chips button:active { transform: scale(.94); }
+.search-h { margin: 0 0 .5rem; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.search-results { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.search-result {
+  display: flex; align-items: center; gap: .8rem; padding: .8rem .9rem; border-radius: 16px;
+  background: rgba(255, 255, 255, .045); border: 1px solid var(--line);
+  color: var(--silver); text-decoration: none; width: 100%; font: inherit; text-align: left; cursor: pointer;
+}
+.search-result:hover, .search-result.is-active { border-color: rgba(139, 92, 246, .6); background: rgba(139, 92, 246, .12); }
+.search-result:active { transform: scale(.99); }
+.search-result .sr-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(135deg, rgba(139, 92, 246, .35), rgba(34, 211, 238, .25)); color: var(--silver); }
+.search-result .sr-main { flex: 1; min-width: 0; }
+.search-result .sr-title { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-result .sr-desc { display: block; font-size: .85rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-result mark { background: rgba(34, 211, 238, .35); color: #fff; border-radius: 3px; padding: 0 1px; }
+.badge { flex: none; font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  padding: .22rem .55rem; border-radius: 999px; border: 1px solid; }
+.badge-ok { color: #86efac; border-color: rgba(134, 239, 172, .5); background: rgba(34, 197, 94, .12); }
+.badge-soon { color: var(--purple-soft); border-color: rgba(196, 181, 253, .5); background: rgba(139, 92, 246, .14); }
+.badge-info { color: var(--cyan-soft); border-color: rgba(103, 232, 249, .45); background: rgba(34, 211, 238, .1); }
+.search-empty { text-align: center; color: var(--muted); padding: 2rem 1rem; }
+.search-offline-note { display: none; margin: 0; font-size: .82rem; color: var(--cyan-soft); }
+.search-offline-note.show { display: block; }
+
+/* ---------------- Install sheet ---------------- */
+.install-sheet {
+  position: fixed; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  bottom: calc(var(--w11-safe) + 1rem); z-index: 69;
+  width: min(460px, calc(100vw - 1.6rem)); max-height: 82vh; overflow-y: auto;
+  background: rgba(8, 11, 21, .98); border: 1px solid var(--line-strong); border-radius: 24px;
+  box-shadow: 0 34px 80px rgba(0, 0, 0, .65); padding: 1.3rem 1.2rem;
+  transition: opacity .22s, transform .22s var(--ease);
+}
+.install-sheet.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.install-sheet .is-head { display: flex; align-items: center; gap: .8rem; margin-bottom: .7rem; }
+.install-sheet .is-head img { border-radius: 14px; }
+.install-sheet h2 { margin: 0; font-size: 1.15rem; }
+.install-sheet .is-tag { margin: 0; color: var(--muted); font-size: .85rem; }
+.install-big {
+  width: 100%; margin: .9rem 0; padding: .9rem; border-radius: 14px; border: 0; cursor: pointer;
+  font: inherit; font-weight: 700; font-size: 1rem; color: #05070f;
+  background: linear-gradient(135deg, var(--purple-soft), var(--cyan));
+}
+.install-big:active { transform: scale(.98); }
+.install-big[disabled] { opacity: .55; cursor: default; }
+.install-x { margin-left: auto; flex: none; }
+
+/* ---------------- Offline pill and update toast ---------------- */
+.offline-pill {
+  position: fixed; left: 50%; transform: translate(-50%, -8px); opacity: 0; pointer-events: none;
+  top: calc(.8rem + env(safe-area-inset-top, 0px)); z-index: 66;
+  max-width: calc(100vw - 1.6rem); padding: .65rem 1.1rem; border-radius: 999px;
+  font-size: .85rem; font-weight: 600; color: var(--silver); text-align: center;
+  background: rgba(9, 12, 22, .95); border: 1px solid rgba(196, 181, 253, .55);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .5); transition: opacity .25s, transform .25s;
+}
+.offline-pill.show { opacity: 1; transform: translate(-50%, 0); }
+.offline-pill.is-online { border-color: rgba(103, 232, 249, .55); }
+.update-toast {
+  position: fixed; left: 50%; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  bottom: calc(var(--w11-nav-h) + var(--w11-safe) + .8rem); z-index: 67;
+  display: flex; align-items: center; gap: .8rem; max-width: calc(100vw - 1.6rem);
+  padding: .7rem .8rem .7rem 1.1rem; border-radius: 16px;
+  background: rgba(8, 11, 21, .98); border: 1px solid rgba(139, 92, 246, .55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .6); font-size: .9rem;
+  transition: opacity .25s, transform .25s var(--ease);
+}
+.update-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.update-toast button {
+  flex: none; cursor: pointer; font: inherit; font-weight: 700; border: 0; border-radius: 10px;
+  padding: .5rem .9rem; color: #05070f; background: linear-gradient(135deg, var(--purple-soft), var(--cyan));
+}
+@media (min-width: 861px) {
+  .update-toast { bottom: 1.2rem; }
+  .more-sheet { bottom: calc(var(--w11-safe) + 1rem); }
+}
+
+/* ---------------- Offline page ---------------- */
+.offline-wrap { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: .7rem; text-align: center; padding: 2rem 1.2rem; }
+
+/* ============================================================
+   W11.1 — Responsive repair (measured on a real layout grid).
+   The header row was 482px wide on phones: brand 139 + menu 31 +
+   search/install 149 + language 94 + gaps pushed EN/BM off screen.
+   Fixes shrink the real boxes (compact icon install on phones,
+   language moved to the More sheet on the smallest screens,
+   tighter header gaps), centre the intro on the visible viewport,
+   and size wide grids by rem so a larger system font cannot
+   re-create the overflow. Loaded last, so it wins on ties.
+   ============================================================ */
+
+/* --- Dynamic viewport: fill the visible screen on phones ----------
+   100dvh follows the mobile browser bar; fixed bars pin to the
+   bottom of the visible viewport in browser, in-app browser,
+   and installed (standalone) mode. No forced fullscreen. */
+@supports (height: 100dvh) {
+  .intro { height: 100dvh; }
+  .search-overlay { height: 100dvh; }
+  .offline-wrap { min-height: 100dvh; }
+}
+.bottom-nav, .install-sheet, .more-sheet, .update-toast, .chat, .chat-fab, .to-top { max-width: 100dvw; }
+
+/* --- Header: everything fits by design, nothing is clipped ------ */
+.header-row { gap: .55rem; min-width: 0; }
+.header-row .brand { min-width: 0; }
+.header-row .wordmark { white-space: nowrap; }
+.head-actions { flex: none; gap: .4rem; }
+.header-row .lang { flex: none; }
+.header-row .lang button { padding: .4rem .5rem; }
+.header-row .install-btn { padding: .5rem .8rem; font-size: .8rem; }
+/* Narrow screens: install becomes a compact download icon button. */
+@media (max-width: 720px) {
+  .header-row { gap: .45rem; }
+  .head-actions { gap: .35rem; }
+  .icon-btn { width: 38px; height: 38px; }
+  .header-row .brand { gap: .55rem; }
+  .header-row .brand-mark { width: 34px; height: 34px; }
+  .header-row .wordmark { font-size: .88rem; letter-spacing: .04em; }
+  .header-row .wordmark span { font-size: .55rem; letter-spacing: .22em; margin-top: .28rem; }
+  .header-row .lang button { font-size: .68rem; padding: .36rem .42rem; }
+}
+/* The wide Install app label only lives in the header on wide screens.
+   Icon-only on phones AND tablets (<=1100px): at 1100px the label is
+   99px wide and the header row needs most of the width by itself. */
+@media (max-width: 1100px) {
+  .header-row .install-btn,
+  .head-actions .install-btn {
+    width: 42px; height: 42px; max-width: 42px; padding: 0;
+    border-radius: 50%; justify-content: center; flex: none;
+  }
+  .header-row .install-btn span,
+  .head-actions .install-btn span { display: none; }
+}
+/* Smallest phones: language choice moves into the More sheet.
+   The toggle stays one tap away in the bottom nav (More). */
+@media (max-width: 374px) {
+  .header-row .lang { display: none; }
+}
+/* Landscape phones: short height, same narrow width problem.
+   Rotate = compact header, and the language toggle joins the More
+   sheet when the height is phone-short (about 430px and below). */
+@media (orientation: landscape) and (max-height: 500px) {
+  .header-row { gap: .45rem; min-height: 56px; }
+  .head-actions { gap: .35rem; }
+  .icon-btn { width: 38px; height: 38px; }
+  .header-row .brand { gap: .55rem; }
+  .header-row .brand-mark { width: 34px; height: 34px; }
+  .header-row .wordmark { font-size: .88rem; letter-spacing: .04em; }
+  .header-row .wordmark span { font-size: .55rem; letter-spacing: .22em; margin-top: .28rem; }
+  .header-row .lang button { font-size: .68rem; padding: .36rem .42rem; }
+}
+@media (orientation: landscape) and (max-height: 430px) {
+  .header-row .lang { display: none; }
+}
+
+/* Language controls inside the More sheet (all phones) */
+.more-lang { display: none; align-items: center; justify-content: space-between; gap: .6rem; padding: .55rem .8rem .3rem; }
+.more-lang .lang { display: inline-flex; }
+@media (max-width: 860px) { .more-lang { display: flex; } }
+
+/* --- Intro: centred in the visible viewport, tagline fits --------
+   The stage is a centred flex column capped by the viewport width,
+   so the logo, name, tagline and bar always line up in the middle.
+   The tagline wraps onto two neat lines on narrow screens. */
+.intro { padding: 0; }
+.intro-stage {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: min(100%, 26rem); max-width: 100%;
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1.1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+}
+.intro-copy { width: 100%; max-width: 100%; text-align: center; }
+.intro-name { margin-left: 0; margin-right: 0; }
+.intro-tag {
+  max-width: 100%; overflow-wrap: break-word; text-align: center;
+  font-size: clamp(.62rem, 3.4vw, .78rem); line-height: 1.55;
+}
+.intro-ring { top: 34%; }
+.intro-skip { bottom: calc(.9rem + env(safe-area-inset-bottom, 0px)); right: calc(.9rem + env(safe-area-inset-right, 0px)); }
+@media (max-height: 520px) {
+  .intro-mark { width: min(30vh, 11rem); height: min(30vh, 11rem); }
+  .intro-name { margin-top: .8rem; }
+  .intro-bar { margin-top: .9rem; }
+}
+
+/* --- Wide grids size by rem, never wider than the screen ---------
+   minmax(280px) in the download panel and minmax(258px) app cards
+   forced a 280px+ column inside the padded wrap on 320px phones
+   (and worse with a larger system font). Rem tracks shrink with
+   the available width, so content stacks instead of overflowing. */
+.app-grid { grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+.value-grid { grid-template-columns: repeat(auto-fit, minmax(min(14.5rem, 100%), 1fr)); }
+.tool-grid { grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+.service-grid { grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
+.feature-grid { grid-template-columns: repeat(auto-fit, minmax(min(14.5rem, 100%), 1fr)); }
+.studio-strip { grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr)); }
+.steps { grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr)); }
+.download-panel .grid { grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr)) !important; }
+.hash, .hash code { overflow-wrap: anywhere; }
+.tab, .table { width: 100%; max-width: 100%; }
+.table-wrap { overflow-x: auto; max-width: 100%; }
+.tagline { overflow-wrap: break-word; }
+@media (max-width: 720px) {
+  .consent-text { flex-basis: auto; min-width: 0; }
+  .consent-text a { white-space: normal; }
+}
+
+/* --- Sheets and overlays: always inside the viewport ------------- */
+.more-sheet, .install-sheet { width: min(420px, calc(100vw - 1.2rem)); max-width: calc(100vw - 1.2rem); }
+@media (max-width: 860px) {
+  .install-sheet {
+    bottom: calc(var(--w11-nav-h) + var(--w11-safe) + .6rem);
+    max-height: calc(100dvh - var(--w11-nav-h) - var(--w11-safe) - 2rem);
+  }
+}
+.search-field input { font-size: 1rem; } /* 16px: stops phone zoom on focus */
+
+.offline-wrap h1 { margin: .6rem 0 0; font-size: 1.7rem; }
+.offline-wrap p { margin: 0; max-width: 34rem; color: var(--silver-2); }
+.offline-tag { color: var(--cyan-soft) !important; letter-spacing: .06em; text-transform: uppercase; font-size: .8rem; font-weight: 700; }
+.offline-wrap .btn { margin: .2rem .2rem 0; }
+.offline-hint { font-size: .82rem; color: var(--muted) !important; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .search-overlay, .more-sheet, .install-sheet, .offline-pill, .update-toast,
+  .sheet-backdrop, .bn-tab.is-active::after { transition: none !important; animation: none !important; }
+  .bn-tab:active, .icon-btn:active, .install-btn:active, .search-result:active { transform: none !important; }
+}
+
+/* Print: app chrome stays out of the way */
+@media print {
+  .bottom-nav, .search-overlay, .install-sheet, .more-sheet, .offline-pill,
+  .update-toast, .sheet-backdrop, .install-btn { display: none !important; }
+}
