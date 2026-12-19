@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-ms-title="Membangunkan MOCI sebagai pembantu kontekstual | MO.ARIFF AI Studio">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-QKuwyb9j9H45toWuOWh/OIoWJBKnAsTQUj+Kx1BGWSE='; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Developing MOCI as a contextual helper | MO.ARIFF AI Studio</title>
+<meta name="description" content="A helper should explain the next step, not take over the visitor’s screen. Here is the design approach behind the studio’s reusable MOCI work.">
+<meta name="theme-color" content="#05070f">
+<link rel="canonical" href="https://ariffshafie07.github.io/knowledge/moci-development/">
+<link rel="icon" href="/assets/img/mo-ariff-favicon-64.png" sizes="64x64" type="image/png">
+<link rel="icon" href="/assets/img/mo-ariff-favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/mo-ariff-touch-180.png">
+<meta property="og:image" content="https://ariffshafie07.github.io/assets/og-w02.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/site.css?v=web04.7">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/js/site.js?v=web04.7" defer></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MO.ARIFF">
+<link rel="stylesheet" href="/assets/css/w11.css?v=web04.7">
+<link rel="stylesheet" href="/assets/css/w111.css?v=web04.7">
+<script src="/assets/js/w11.js?v=web04.7" defer></script>
+<script src="/assets/js/w111.js?v=web04.7" defer></script>
+<meta name="google-adsense-account" content="ca-pub-2910646253277082">
+<link rel="stylesheet" href="/assets/css/web04.css?v=web04.7">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MO.ARIFF AI Studio">
+<meta property="og:title" content="Developing MOCI as a contextual helper | MO.ARIFF AI Studio">
+<meta property="og:description" content="A helper should explain the next step, not take over the visitor’s screen. Here is the design approach behind the studio’s reusable MOCI work.">
+<meta property="og:url" content="https://ariffshafie07.github.io/knowledge/moci-development/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Developing MOCI as a contextual helper","description":"A helper should explain the next step, not take over the visitor’s screen. Here is the design approach behind the studio’s reusable MOCI work.","author":{"@type":"Organization","name":"MO.ARIFF AI Studio","url":"https://ariffshafie07.github.io/about/"},"publisher":{"@type":"Organization","name":"MO.ARIFF AI Studio","logo":{"@type":"ImageObject","url":"https://ariffshafie07.github.io/assets/img/mo-ariff-logo-256.png"}},"mainEntityOfPage":"https://ariffshafie07.github.io/knowledge/moci-development/","inLanguage":["en","ms"],"dateModified":"2026-12-17"}</script>
+<link rel="stylesheet" href="/assets/css/knowledge.css?v=web04.7">
+<link rel="stylesheet" href="/assets/css/web043.css?v=web04.7">
+<link rel="stylesheet" href="/assets/css/web044.css?v=web04.7">
+<script type="module" src="/assets/js/web044-moci.js?v=web04.7"></script>
+<script src="/assets/js/web047-consent.js?v=web04.7" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-ms="Langkau ke kandungan">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/" aria-label="MO.ARIFF AI Studio home">
+      <img class="brand-mark" src="/assets/img/mo-ariff-logo-256.png" alt="" width="44" height="44" decoding="async">
+      <span class="wordmark">MO.ARIFF<span>AI Studio</span></span>
+    </a>
+    <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-ms-aria-label="Buka menu" data-en-aria-label="Open menu"><span></span></button>
+    <nav class="nav" id="site-nav" data-nav aria-label="Main navigation" data-ms-aria-label="Navigasi utama" data-en-aria-label="Main navigation">
+      <a href="/" data-ms="Utama">Home</a>
+      <a href="/apps/" data-ms="Aplikasi">Apps</a>
+      <a href="/about/" data-ms="Tentang Kami">About</a>
+      <a href="/knowledge/" aria-current="page" data-ms="Panduan">Knowledge</a>
+      <a href="/contact/" data-ms="Hubungi">Contact</a>
+    </nav>
+    <div class="head-actions"><button class="icon-btn" type="button" data-search-open aria-label="Search" data-ms-aria-label="Carian" data-en-aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ms" aria-pressed="false">BM</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><section class="section info-page"><div class="wrap info-wrap"><nav class="crumbs" aria-label="Breadcrumb" data-en-aria-label="Breadcrumb" data-ms-aria-label="Jejak navigasi"><a href="/" data-ms="Utama">Home</a><span aria-hidden="true">/</span><a href="/knowledge/" data-ms="MO. Knowledge Hub">MO. Knowledge Hub</a><span aria-hidden="true">/</span><span data-ms="Membangunkan MOCI sebagai pembantu kontekstual">Developing MOCI as a contextual helper</span></nav><h1 data-ms="Membangunkan MOCI sebagai pembantu kontekstual">Developing MOCI as a contextual helper</h1><p class="lede" data-ms="Pembantu sepatutnya menerangkan langkah seterusnya, bukan mengambil alih skrin pelawat. Inilah pendekatan reka bentuk di sebalik usaha MOCI boleh guna semula studio.">A helper should explain the next step, not take over the visitor’s screen. Here is the design approach behind the studio’s reusable MOCI work.</p><div class="info-stack"><article class="panel info-panel knowledge-article"><p class="knowledge-byline" data-ms="MO.ARIFF AI Studio · 17 Disember 2026">MO.ARIFF AI Studio · 17 December 2026</p><section><h2 data-ms="Mulakan dengan soalan pengguna">Start with the user’s question</h2><p data-ms="Satu contoh daripada aliran dokumen kami: pelawat telah memilih foto tetapi tidak pasti sama ada hendak mengeksport PDF atau imej. Pembantu kontekstual boleh menjelaskan perbezaan dalam satu ayat ringkas dan menunjukkan kawalan berkaitan. Ia tidak sepatutnya menggantikan label jelas atau memerlukan perbualan untuk menyiapkan tugas asas.">One example from our document workflow: a visitor has selected photos but is unsure whether to export PDF or image. A contextual helper can explain the difference in a short sentence and point to the relevant control. It should not replace a clear label or require a conversation to finish a basic task.</p><p data-ms="MOCI ialah identiti pembantu bersama yang dicadangkan studio. Matlamat pembangunan ialah mengekalkan identiti visual dan tingkah laku yang boleh guna semula, sambil membolehkan setiap produk menerangkan alatnya sendiri. Ini bukan dakwaan bahawa ejen AI umum atau pembantu awan dipasang pada setiap halaman.">MOCI is the studio’s proposed shared helper identity. The development goal is to keep visual identity and behavior reusable while allowing each product to explain its own tools. It is not a claim that a general-purpose AI agent or cloud assistant is installed on every page.</p></section><section><h2 data-ms="Reka model keadaan kecil">Design a small state model</h2><p data-ms="Untuk kawalan seperti Export, takrifkan keadaan berguna: sedia, sedang diproses dan selesai atau gagal. Pembantu perlu menjelaskan perkara yang boleh dibuat dan perubahan yang berlaku tanpa menutup kawalan. Petunjuk yang ditutup hendaklah kekal ditutup sehingga konteks berubah; pengguna patut boleh mematikan pembantu.">For a control such as Export, define three useful states: ready, working and completed or failed. The helper should explain what is possible and what changed, without covering the control. A dismissed hint should stay dismissed until the context changes; a user should be able to turn the helper off.</p><p data-ms="Tulis kandungan EN dan BM bersama, bukan menterjemah hanya selepas susun atur siap. Teks Melayu yang lebih panjang perlu membalut tanpa menyembunyikan butang. Berikan watak yang kelihatan padanan teks boleh diakses apabila ia menyampaikan maklumat.">Write the EN and BM wording together rather than translating only after the layout is complete. Longer Malay text should wrap without hiding a button. Give the visible character an accessible text equivalent whenever it communicates information.</p></section><section><h2 data-ms="Keluarkan hanya dengan bukti">Release only with evidence</h2><p data-ms="Pakej web MOCI Core dibangunkan berasingan daripada laman ini. Dalam pakej laman TEST (WEB04.4.1–WEB04.6), SDK MOCI Core v1.1.3 yang disahkan digunakan semula tanpa ubahan, dan MOCI menjawab soalan pendek dengan butang tindakan dan pautan Baca Lagi. Ujian merangkumi klik biasa, sentuhan, gerakan dikurangkan, tetapan disimpan dan keadaan tersembunyi. Lihat Jurnal Pembangunan untuk pencapaian ujian; ini status TEST, bukan keluaran awam.">The MOCI Core web package is developed separately from this website. In the TEST website package (WEB04.4.1–WEB04.6), the verified MOCI Core v1.1.3 SDK is reused unchanged, and MOCI answers short questions with action buttons and Read More links. Tests cover ordinary clicks, touch, reduced motion, saved settings and the hidden state. See the Development Journal for test milestones; this is TEST status, not a public release.</p></section><section data-web047="checklist"><h2 data-ms="Apakah MOCI di laman web ini hari ini">What MOCI is on this website today</h2><p data-ms="Dalam TEST WEB04.7, MOCI ialah pembantu peraturan setempat. Ia memberi jawapan pendek, butang tindakan dan pautan Baca Lagi tanpa menghantar soalan ke perkhidmatan AI jauh. Magic Touch dan Magic Trail kekal tersedia, manakala Magic Sound dimatikan di laman web sahaja.">In WEB04.7 TEST, MOCI is a local rule-based helper. It gives short answers, action buttons and Read More links without sending questions to a remote AI service. Magic Touch and Magic Trail remain available, while Magic Sound is disabled on the website only.</p><ul><li data-ms="Tanya soalan pendek tentang MO. SCANNER, alat web, privasi, MO. MAGIC atau perkhidmatan, kemudian ikut butang tindakan.">Ask short questions about MO. SCANNER, web tools, privacy, MO. MAGIC or services, then follow the action buttons.</li><li data-ms="Jangan taip maklumat peribadi sensitif. Soalan dan jawapan ialah teks panduan setempat, bukan perkhidmatan sembang peribadi.">Do not type sensitive personal information. Questions and replies are local guide text, not a private chat service.</li><li data-ms="Pilihan MO. MAGIC dan penanda migrasi sekali sahaja kekal dalam storan setempat; kosongkan data laman dalam pelayar untuk menetapkannya semula.">MO. MAGIC preferences and the one-time migration marker stay in local storage; clear site data in your browser to reset them.</li><li data-ms="Tetapan gerakan dikurangkan mematikan kesan visual manakala MOCI masih berfungsi dan menjawab soalan.">Reduced-motion settings keep visual effects off while MOCI still works and answers questions.</li></ul></section></article><section class="panel info-panel"><h2 data-ms="Teruskan membaca">Continue reading</h2><div class="actions"><a href="/knowledge/magic-ux-development/" class="btn btn-ghost" data-ms="Mereka bentuk kesan interaksi MO. MAGIC">Designing MO. MAGIC interaction effects</a><a href="/journal/" class="btn btn-ghost" data-ms="Jurnal Pembangunan">Development Journal</a><a href="/knowledge/" class="btn btn-primary" data-ms="Semua panduan">All guides</a></div></section></div></div></section></main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="footer-mark" src="/assets/img/mo-ariff-logo-256.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+        <div><span class="wordmark">MO.ARIFF<span>AI Studio</span></span><p>Cinematic marketing. Powered by AI.</p></div>
+      </div>
+      <div>
+        <h4 data-ms="Aplikasi">Apps</h4>
+        <ul>
+          <li><a href="/apps/" data-ms="Katalog">Catalogue</a></li>
+          <li><a href="/apps/mo-scanner/">MO. SCANNER</a></li>
+          <li><a href="/apps/mo-biz/">MO. BIZ</a></li>
+          <li><a href="/apps/mo-scanner/install/" data-ms="Pemasangan">Installation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-ms="Studio">Studio</h4>
+        <ul>
+          <li><a href="/support/" data-ms="Sokongan">Support</a></li>
+          <li><a href="/privacy/" data-ms="Privasi laman dan kuki">Website privacy &amp; cookies</a></li>
+          <li><a href="/apps/mo-scanner/privacy/" data-ms="Privasi aplikasi MO. SCANNER">MO. SCANNER app privacy</a></li>
+          <li><a href="/about/" data-ms="Tentang kami">About us</a></li>
+          <li><a href="/contact/" data-ms="Hubungi kami">Contact us</a></li>
+          <li><a href="/knowledge/" data-ms="MO. Knowledge Hub">MO. Knowledge Hub</a></li>
+          <li><a href="/tools/" data-ms="MO. Web Tools">MO. Web Tools</a></li>
+          <li><a href="/tutorials/" data-ms="MO. Tutorials">MO. Tutorials</a></li>
+          <li><a href="/journal/" data-ms="Jurnal Pembangunan">Development Journal</a></li>
+          <li><a href="/#faq" data-ms="Soalan lazim">FAQ</a></li>
+          <li><a href="/#services" data-ms="Perkhidmatan">Services</a></li>
+          <li><a href="https://github.com/ariffshafie07" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> MO.ARIFF AI Studio</span>
+      <span data-ms="Aplikasi Android dibina di Malaysia.">Android apps built in Malaysia.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- W11 app-style bottom navigation. Mobile and tablet only. -->
+<nav class="bottom-nav" aria-label="App navigation" data-ms-aria-label="Navigasi aplikasi" data-en-aria-label="App navigation">
+  <a class="bn-tab is-active" href="/" data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/><path d="M9.5 19v-5h5v5"/></svg><span data-ms="Utama">Home</span></a>
+  <a class="bn-tab" href="/#apps" data-tab="apps"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg><span data-ms="Aplikasi">Apps</span></a>
+  <a class="bn-tab" href="/#tools" data-tab="tools"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1-5.6 5L3 17.4V21h3.6l5.9-5.9a4 4 0 0 0 5-5.6l-3.2 3.2-2.6-.7-.7-2.6 3.5-2.9z"/></svg><span data-ms="Alatan">Tools</span></a>
+  <button class="bn-tab" type="button" data-tab="assistant" data-tab-assistant aria-label="Open MOCI assistant" data-ms-aria-label="Buka pembantu MOCI" data-en-aria-label="Open MOCI assistant"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.8A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span data-ms="Pembantu">Assistant</span></button>
+  <button class="bn-tab" type="button" data-tab="more" data-more-open aria-expanded="false" aria-label="More options" data-ms-aria-label="Pilihan lain" data-en-aria-label="More options"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/></svg><span data-ms="Lain-lain">More</span></button>
+</nav>
+
+<div class="sheet-backdrop" data-sheet-backdrop></div>
+
+<!-- W11 More sheet -->
+<section class="more-sheet" data-sheet data-more-sheet aria-hidden="true" aria-label="More options" data-ms-aria-label="Pilihan lain" data-en-aria-label="More options">
+  <h2 data-ms="Lain-lain">More</h2>
+  <div class="more-lang" data-more-lang><span data-ms="Bahasa">Language</span><span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></span></div>
+  <div class="more-list">
+    <a class="more-item" href="/knowledge/"><span>MO. Knowledge Hub</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/journal/"><span data-ms="Jurnal Pembangunan">Development Journal</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/tools/"><span data-ms="MO. Web Tools">MO. Web Tools</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/tutorials/"><span data-ms="MO. Tutorials">MO. Tutorials</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/privacy/"><span data-ms="Privasi laman dan kuki">Website privacy &amp; cookies</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/about/"><span data-ms="Tentang Kami">About us</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/#services"><span data-ms="Perkhidmatan">Services</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/#faq">FAQ<span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/support/"><span data-ms="Sokongan">Support</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/contact/"><span data-ms="Hubungi Kami">Contact us</span><span class="chev" aria-hidden="true">›</span></a>
+    <button class="more-item" type="button" data-search-open><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-ms="Cari di laman ini">Search this site</span><span class="chev" aria-hidden="true">›</span></button>
+    <button class="more-item" type="button" data-install-open><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-ms="Pasang aplikasi">Install app</span><span class="chev" aria-hidden="true">›</span></button>
+  </div>
+</section>
+
+<p class="offline-pill" data-offline-pill role="status" aria-live="polite"></p>
+
+<div class="update-toast" data-update-toast role="status">
+  <span data-ms="Versi baharu tersedia.">A new version is ready.</span>
+  <button type="button" data-update-apply data-ms="Kemas kini">Update</button>
+  <button type="button" data-update-later data-ms="Nanti">Later</button>
+</div>
+
+<!-- W11 install sheet -->
+<section class="install-sheet" data-sheet data-install-sheet aria-hidden="true" aria-label="Install MO.ARIFF as an app" data-ms-aria-label="Pasang MO.ARIFF sebagai aplikasi" data-en-aria-label="Install MO.ARIFF as an app">
+  <div class="is-head">
+    <img src="/assets/img/mo-ariff-icon-192.png" alt="" width="56" height="56">
+    <div>
+      <h2>MO.ARIFF AI Studio</h2>
+      <p class="is-tag" data-ms="Aplikasi rasmi. Tiada kedai aplikasi diperlukan.">Official app. No app store needed.</p>
+    </div>
+    <button type="button" class="icon-btn install-x" data-sheet-close aria-label="Close" data-ms-aria-label="Tutup" data-en-aria-label="Close">×</button>
+  </div>
+  <p class="install-status" data-install-status></p>
+  <button type="button" class="install-big" data-install-now disabled><span data-ms="Pasang aplikasi">Install app</span></button>
+  <p data-install-hint data-ms="Jika butang Pasang tidak tersedia, ikuti langkah manual di bawah untuk pelayar anda.">If the Install button is not available, follow the manual steps below for your browser.</p>
+  <ol class="install-steps" data-install-steps></ol>
+  <p data-ms="Selepas dipasang, MO.ARIFF dibuka dari skrin utama atau menu aplikasi anda, seperti aplikasi biasa.">After installing, MO.ARIFF opens from your home screen or app list, like a normal app.</p>
+</section>
+
+<!-- W11 universal search overlay -->
+<div class="search-overlay" data-search-overlay hidden role="dialog" aria-modal="true" aria-label="Search" data-ms-aria-label="Carian" data-en-aria-label="Search">
+  <div class="search-bar">
+    <label class="search-field">
+      <span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+      <input type="search" data-search-input autocomplete="off" placeholder="Search apps, tools, help…" data-ms-placeholder="Cari aplikasi, alatan, bantuan…" data-en-placeholder="Search apps, tools, help…">
+    </label>
+    <button type="button" class="icon-btn search-close" data-search-close aria-label="Close search" data-ms-aria-label="Tutup carian" data-en-aria-label="Close search">×</button>
+  </div>
+  <div class="search-body">
+    <div class="search-inner">
+      <p class="search-meta" data-search-meta aria-live="polite"></p>
+      <p class="search-offline-note" data-search-offline-note></p>
+      <div class="search-results-wrap" data-search-results></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

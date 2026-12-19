@@ -20,100 +20,6 @@
   };
   window.MOARIFF_RELEASE = RELEASE;
 
-  function setupWebsiteAdvertising() {
-    var settingsButtons = document.querySelectorAll("[data-consent-withdraw]");
-    var banner = document.querySelector("[data-opera-banner]");
-    var box = document.querySelector("[data-consent]");
-    if (!banner || !box || location.protocol !== "https:" ||
-        location.hostname !== "moariff-ai.pages.dev" || location.pathname !== "/" ||
-        window.self !== window.top) {
-      settingsButtons.forEach(function (button) { button.hidden = true; });
-      return;
-    }
-
-    var key = "moariff-opera-consent-v1";
-    var panel = box.querySelector("[data-cookie-panel]");
-    var adsBox = box.querySelector("[data-cookie-ads]");
-    var slot = banner.querySelector(".adsbyopera");
-    var started = false;
-    var failed = false;
-    var timedOut = false;
-    var localChoice = null;
-
-    function choice() {
-      if (localChoice) return localChoice;
-      try {
-        return localStorage.getItem(key) ||
-          (localStorage.getItem("moariff-ad-consent") === "declined" ? "declined" : null);
-      } catch (e) { return null; }
-    }
-
-    function render() {
-      var eligible = choice() === "accepted" && navigator.onLine &&
-        document.documentElement.clientWidth >= 320 &&
-        document.documentElement.dataset.w114View === "home" &&
-        !document.documentElement.classList.contains("intro-pending");
-      banner.hidden = !eligible || failed || (timedOut && !slot.children.length);
-      if (!eligible || started) return;
-
-      started = true;
-      var loader = document.createElement("script");
-      loader.async = true;
-      loader.src = "https://res.oa.opera.com/x/oa.js";
-      loader.addEventListener("error", function () { failed = true; render(); }, { once: true });
-      new MutationObserver(render).observe(slot, { childList: true });
-      (window.adsbyopera = window.adsbyopera || []).push({});
-      document.head.appendChild(loader);
-      setTimeout(function () { timedOut = true; render(); }, 8000);
-    }
-
-    function closeWith(value) {
-      localChoice = value;
-      var saved = false;
-      try { localStorage.setItem(key, value); saved = true; } catch (e) { /* session only */ }
-      box.hidden = true;
-      panel.hidden = true;
-      render();
-      if (value === "declined" && started) {
-        if (window.adsbyopera) window.adsbyopera.pauseAdRequests = true;
-        if (saved) location.reload();
-      }
-    }
-
-    box.hidden = !!choice();
-    settingsButtons.forEach(function (button) {
-      button.addEventListener("click", function () {
-        adsBox.checked = choice() === "accepted";
-        box.hidden = false;
-        panel.hidden = false;
-        box.scrollIntoView({ block: "end" });
-      });
-    });
-    box.querySelector("[data-cookie-settings]").addEventListener("click", function () {
-      adsBox.checked = choice() === "accepted";
-      panel.hidden = !panel.hidden;
-    });
-    box.querySelector("[data-cookie-save]").addEventListener("click", function () {
-      closeWith(adsBox.checked ? "accepted" : "declined");
-    });
-    box.querySelectorAll("[data-consent-choice]").forEach(function (button) {
-      button.addEventListener("click", function () { closeWith(button.getAttribute("data-consent-choice")); });
-    });
-    ["resize", "online", "offline", "pageshow"].forEach(function (event) {
-      window.addEventListener(event, render);
-    });
-    window.addEventListener("storage", function (event) {
-      if (event.key !== key && event.key !== null) return;
-      localChoice = null;
-      if (choice() !== "accepted" && started) location.reload();
-      else { box.hidden = !!choice(); render(); }
-    });
-    new MutationObserver(render).observe(document.documentElement, {
-      attributes: true, attributeFilter: ["data-w114-view", "class"]
-    });
-    render();
-  }
-
   var STORE_KEY = "moariff-lang";
 
   function text(node, value) {
@@ -133,6 +39,11 @@
       if (!node.hasAttribute("data-en-aria-label")) return;
       var key = isMs ? "data-ms-aria-label" : "data-en-aria-label";
       node.setAttribute("aria-label", node.getAttribute(key));
+    });
+
+
+    document.querySelectorAll("[data-ms-placeholder][data-en-placeholder]").forEach(function (node) {
+      node.setAttribute("placeholder", node.getAttribute(isMs ? "data-ms-placeholder" : "data-en-placeholder"));
     });
 
     document.querySelectorAll("[data-ms-title]").forEach(function (node) {
@@ -206,15 +117,17 @@
         btn.setAttribute("tabindex", "0");
         btn.addEventListener("click", function (event) {
           event.preventDefault();
-          var note = document.querySelector("[data-download-note]");
-          if (note) {
-            note.textContent = document.documentElement.lang === "ms"
-              ? "Pautan muat turun rasmi akan dibuka di sini tidak lama lagi. Versi 1.0.2 telah ditandatangani dan disemak. Tiada akaun diperlukan."
-              : "The official download link will open here soon. Version 1.0.2 is signed and checked. No account is needed.";
-            note.focus && note.focus();
+          var note = document.getElementById(btn.getAttribute("aria-describedby") || "");
+          if (note) note.focus();
+        });
+        btn.addEventListener("keydown", function (event) {
+          if (event.key === " ") {
+            event.preventDefault();
+            btn.click();
           }
         });
       } else {
+        btn.removeAttribute("aria-describedby");
         btn.setAttribute("href", RELEASE.url);
         btn.setAttribute("rel", "noopener");
         btn.setAttribute("download", "");
@@ -315,7 +228,6 @@
     setupGallery();
     setupCopyHash();
     setupYear();
-    setupWebsiteAdvertising();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

@@ -1,7 +1,7 @@
 /* MO.ARIFF AI Studio — W11 smart PWA layer.
    Install prompt, universal search, bottom navigation, offline status,
    service-worker update notice. No network calls. No paid API.
-   Does not touch advertising or cookie consent (site.js owns those). */
+   Search and navigation are local to the site. */
 (function () {
   "use strict";
 
@@ -68,13 +68,16 @@
   }
 
   function renderInstallSteps() {
-    var list = document.querySelector("[data-install-steps]");
-    if (!list) return;
-    list.innerHTML = "";
-    manualSteps().forEach(function (step) {
-      var li = document.createElement("li");
-      li.textContent = step;
-      list.appendChild(li);
+    var lists = document.querySelectorAll("[data-install-steps]");
+    if (!lists.length) return;
+    var steps = manualSteps();
+    lists.forEach(function (list) {
+      list.innerHTML = "";
+      steps.forEach(function (step) {
+        var li = document.createElement("li");
+        li.textContent = step;
+        list.appendChild(li);
+      });
     });
   }
 
@@ -82,29 +85,39 @@
      2. Search index and overlay
      --------------------------------------------------------------- */
   var INDEX = [
-    { type: "app", badge: "available", titleEn: "MO. SCANNER", titleMs: "MO. SCANNER", descEn: "Scan paper to clean PDF and editable text on your phone. No account, no upload.", descMs: "Imbas kertas kepada PDF bersih dan teks boleh sunting pada telefon anda. Tiada akaun, tiada muat naik.", url: "/apps/mo-scanner/", kw: "scanner scan pdf ocr document dokumen imbas" },
+    {"type": "page", "badge": "available", "titleEn": "MO. Knowledge Hub", "titleMs": "MO. Knowledge Hub", "descEn": "Practical bilingual guides to scanning, handling documents, small-business records and our software development. Start with a task you want to complete.", "descMs": "Panduan dwibahasa praktikal tentang imbasan, pengurusan dokumen, rekod perniagaan kecil dan pembangunan perisian kami. Mulakan dengan tugas yang ingin diselesaikan.", "url": "/knowledge/", "kw": "knowledge hub article panduan artikel guide"},
+    {"type": "page", "badge": "available", "titleEn": "Development Journal", "titleMs": "Jurnal Pembangunan", "descEn": "A record of development work and test findings. An internal test milestone is not a public release or an approval.", "descMs": "Rekod kerja pembangunan dan penemuan ujian. Pencapaian ujian dalaman bukan keluaran awam atau kelulusan.", "url": "/journal/", "kw": "development journal release note milestone versi ujian test"},
+    {"type": "app", "badge": "info", "titleEn": "MO. BIZ", "titleMs": "MO. BIZ", "descEn": "A small-business record management project focused on practical daily sales and costs. Development and owner testing only; no public APK is provided.", "descMs": "Projek pengurusan rekod perniagaan kecil yang menumpukan pada jualan dan kos harian praktikal. Pembangunan dan ujian pemilik sahaja; tiada APK awam disediakan.", "url": "/apps/mo-biz/", "kw": "biz business perniagaan jualan profit untung"},
+    {"type": "article", "badge": "available", "titleEn": "Scan paper documents on Android", "titleMs": "Imbas dokumen kertas pada Android", "descEn": "Turn a paper receipt, form or letter into a readable digital copy. A good scan starts before you tap the shutter.", "descMs": "Tukar resit, borang atau surat kertas kepada salinan digital yang boleh dibaca. Imbasan yang baik bermula sebelum anda menekan pengatup.", "url": "/knowledge/android-document-scanning/", "kw": "android document scanning Dokumen & PDF"},
+    {"type": "article", "badge": "available", "titleEn": "Convert images into a PDF", "titleMs": "Tukar imej kepada PDF", "descEn": "Combine photos of a multi-page document into one ordered PDF instead of sending a confusing set of attachments.", "descMs": "Gabungkan foto dokumen berbilang halaman menjadi satu PDF tersusun dan bukannya menghantar lampiran yang mengelirukan.", "url": "/knowledge/image-to-pdf/", "kw": "image to pdf Dokumen & PDF"},
+    {"type": "article", "badge": "available", "titleEn": "Use offline OCR and review the text", "titleMs": "Gunakan OCR luar talian dan semak teks", "descEn": "Optical character recognition turns visible letters into editable text. The practical goal is accurate text, not merely a successful scan.", "descMs": "Pengecaman aksara optik menukar huruf yang kelihatan kepada teks boleh sunting. Matlamat praktikalnya ialah teks tepat, bukan sekadar imbasan berjaya.", "url": "/knowledge/offline-ocr/", "kw": "offline ocr Dokumen & PDF"},
+    {"type": "article", "badge": "available", "titleEn": "Merge and compress PDFs without losing important details", "titleMs": "Gabung dan mampat PDF tanpa kehilangan butiran penting", "descEn": "Prepare a clean submission or archive by ordering pages first, then reducing size only as much as needed.", "descMs": "Sediakan penghantaran atau arkib yang kemas dengan menyusun halaman dahulu, kemudian mengecilkan saiz setakat diperlukan.", "url": "/knowledge/pdf-merge-compress/", "kw": "pdf merge compress Dokumen & PDF"},
+    {"type": "article", "badge": "available", "titleEn": "Keep scanned documents private", "titleMs": "Lindungi privasi dokumen yang diimbas", "descEn": "Think about the entire document lifecycle: capture, working copy, export, sharing, backup and deletion.", "descMs": "Fikirkan seluruh kitar hayat dokumen: tangkapan, salinan kerja, eksport, perkongsian, sandaran dan pemadaman.", "url": "/knowledge/document-privacy/", "kw": "document privacy Dokumen & PDF"},
+    {"type": "article", "badge": "available", "titleEn": "Track daily sales, costs and profit", "titleMs": "Jejak jualan, kos dan untung harian", "descEn": "A day with many orders is not necessarily a profitable day. Record the sale, its cost and the money actually received separately.", "descMs": "Hari dengan banyak pesanan tidak semestinya hari yang menguntungkan. Rekod jualan, kos dan wang sebenar diterima secara berasingan.", "url": "/knowledge/small-business-profit/", "kw": "small business profit Perniagaan kecil"},
+    {"type": "article", "badge": "available", "titleEn": "MO. BIZ learning workflow: your first daily sales record", "titleMs": "Aliran pembelajaran MO. BIZ: rekod jualan harian pertama", "descEn": "A practice exercise for the MO. BIZ development project, designed to teach a useful routine before any public release.", "descMs": "Latihan untuk projek pembangunan MO. BIZ yang mengajar rutin berguna sebelum sebarang keluaran awam.", "url": "/knowledge/mo-biz-tutorial/", "kw": "mo biz tutorial Perniagaan kecil"},
+    {"type": "article", "badge": "available", "titleEn": "Developing MOCI as a contextual helper", "titleMs": "Membangunkan MOCI sebagai pembantu kontekstual", "descEn": "A helper should explain the next step, not take over the visitor’s screen. Here is the design approach behind the studio’s reusable MOCI work.", "descMs": "Pembantu sepatutnya menerangkan langkah seterusnya, bukan mengambil alih skrin pelawat. Inilah pendekatan reka bentuk di sebalik usaha MOCI boleh guna semula studio.", "url": "/knowledge/moci-development/", "kw": "moci development Pembangunan & reka bentuk"},
+    {"type": "article", "badge": "available", "titleEn": "Designing MO. MAGIC interaction effects", "titleMs": "Mereka bentuk kesan interaksi MO. MAGIC", "descEn": "A premium interaction effect should confirm a tap without delaying a task, distracting from content or making a phone work too hard.", "descMs": "Kesan interaksi premium perlu mengesahkan ketikan tanpa melambatkan tugas, mengalih perhatian daripada kandungan atau membebankan telefon.", "url": "/knowledge/magic-ux-development/", "kw": "magic ux development Pembangunan & reka bentuk"},
+    {"type": "article", "badge": "available", "titleEn": "Building useful software with an RM0 infrastructure budget", "titleMs": "Membina perisian berguna dengan bajet infrastruktur RM0", "descEn": "Our studio’s current development strategy starts with small, testable products and static hosting rather than buying infrastructure before the need is proven.", "descMs": "Strategi pembangunan studio semasa bermula dengan produk kecil yang boleh diuji dan pengehosan statik, bukan membeli infrastruktur sebelum keperluan terbukti.", "url": "/knowledge/rm0-development-journey/", "kw": "rm0 development journey Pembangunan & reka bentuk"},
+
+    { type: "app", badge: "info", titleEn: "MO. SCANNER", titleMs: "MO. SCANNER", descEn: "Scan paper to clean PDF and editable text on your phone. No account, no upload.", descMs: "Imbas kertas kepada PDF bersih dan teks boleh sunting pada telefon anda. Tiada akaun, tiada muat naik.", url: "/apps/mo-scanner/", kw: "scanner scan pdf ocr document dokumen imbas" },
     { type: "app", badge: "available", titleEn: "MO. SCANNER install guide", titleMs: "Panduan pemasangan MO. SCANNER", descEn: "How to install MO. SCANNER on Android 8.0 and above.", descMs: "Cara memasang MO. SCANNER pada Android 8.0 dan ke atas.", url: "/apps/mo-scanner/install/", kw: "install pasang download muat turun android apk" },
-    { type: "app", badge: "soon", titleEn: "MO. BIZ", titleMs: "MO. BIZ", descEn: "Business app in development. Not released yet.", descMs: "Aplikasi perniagaan sedang dibangunkan. Belum dikeluarkan.", url: "/#apps", kw: "biz business perniagaan kedai" },
-    { type: "app", badge: "soon", titleEn: "ARA Personal", titleMs: "ARA Personal", descEn: "Personal app in development. Not released yet.", descMs: "Aplikasi peribadi sedang dibangunkan. Belum dikeluarkan.", url: "/#apps", kw: "ara personal peribadi" },
-    { type: "app", badge: "soon", titleEn: "ARA Business", titleMs: "ARA Business", descEn: "Business app in development. Not released yet.", descMs: "Aplikasi perniagaan sedang dibangunkan. Belum dikeluarkan.", url: "/#apps", kw: "ara business perniagaan" },
-    { type: "app", badge: "soon", titleEn: "MO. BROWSER", titleMs: "MO. BROWSER", descEn: "Browser app in development. Not released yet.", descMs: "Aplikasi pelayar sedang dibangunkan. Belum dikeluarkan.", url: "/#apps", kw: "browser pelayar web" },
-    { type: "app", badge: "soon", titleEn: "MO. AD BLOCKER", titleMs: "MO. AD BLOCKER", descEn: "Ad blocker app in development. Not released yet.", descMs: "Aplikasi penyekat iklan sedang dibangunkan. Belum dikeluarkan.", url: "/#apps", kw: "ad blocker iklan penyekat" },
-    { type: "tool", badge: "soon", titleEn: "PDF utilities (in the browser)", titleMs: "Alatan PDF (dalam pelayar)", descEn: "Merge, split and compress PDF files in the browser. In development, not available yet.", descMs: "Gabung, pisah dan mampatkan fail PDF dalam pelayar. Sedang dibangunkan, belum tersedia.", url: "/#tools", kw: "pdf gabung pisah mampat merge split compress" },
-    { type: "tool", badge: "soon", titleEn: "Image conversion", titleMs: "Penukaran imej", descEn: "Convert JPG, PNG and WebP with clear quality control. In development.", descMs: "Tukar JPG, PNG dan WebP dengan kawalan kualiti yang jelas. Sedang dibangunkan.", url: "/#tools", kw: "image imej jpg png webp tukar convert" },
-    { type: "tool", badge: "soon", titleEn: "Image compression", titleMs: "Mampatan imej", descEn: "Make images smaller for web and email. In development.", descMs: "Kecilkan saiz imej untuk web dan e-mel. Sedang dibangunkan.", url: "/#tools", kw: "compress mampat kecil imej image saiz" },
-    { type: "tool", badge: "soon", titleEn: "QR code generation", titleMs: "Penjana kod QR", descEn: "Generate QR codes for links, text and business contacts. In development.", descMs: "Jana kod QR untuk pautan, teks dan kenalan perniagaan. Sedang dibangunkan.", url: "/#tools", kw: "qr kod pautan link jana generate" },
-    { type: "tool", badge: "soon", titleEn: "Business productivity tools", titleMs: "Alatan produktiviti perniagaan", descEn: "Invoice templates, checklists and a unit converter. In development.", descMs: "Templat invois, senarai semak dan penukar unit. Sedang dibangunkan.", url: "/#tools", kw: "invois senarai semak unit produktiviti business" },
+    {"type": "tool", "badge": "available", "titleEn": "MO. Web Tools", "titleMs": "MO. Web Tools", "descEn": "Free private browser tools: image convert, image compress, QR code, image to PDF, PDF merge and PDF compress. No upload.", "descMs": "Alat pelayar percuma dan peribadi: tukar imej, mampat imej, kod QR, imej ke PDF, gabung PDF dan mampat PDF. Tiada muat naik.", "url": "/tools/", "kw": "tools web tools utilities image qr compress convert merge pdf alat utiliti imej kod qr mampat tukar gabung"} ,
+    {"type": "page", "badge": "available", "titleEn": "MO. Tutorials", "titleMs": "MO. Tutorials", "descEn": "Short step-by-step tutorials with real test screenshots and live browser tools.", "descMs": "Tutorial langkah demi langkah dengan tangkapan skrin ujian sebenar dan alat pelayar langsung.", "url": "/tutorials/", "kw": "tutorial tutorials learn demo walkthrough belajar panduan demo"},
+    { type: "tool", badge: "info", titleEn: "Document tool guides", titleMs: "Panduan alatan dokumen", descEn: "Scan receipts, check OCR text and prepare a PDF to share in MO. SCANNER.", descMs: "Imbas resit, semak teks OCR dan sediakan PDF untuk dikongsi dalam MO. SCANNER.", url: "/#tools", kw: "pdf imbas scan receipts resit ocr text teks gabung pisah merge split" },
     { type: "service", badge: "available", titleEn: "Custom Android apps", titleMs: "Aplikasi Android tersuai", descEn: "We build Android apps for your own idea or business.", descMs: "Kami membina aplikasi Android untuk idea atau perniagaan anda.", url: "/#services", kw: "custom tersuai android upah hire bina build servis service" },
     { type: "service", badge: "available", titleEn: "Business work systems", titleMs: "Sistem kerja perniagaan", descEn: "Simple systems for daily business work.", descMs: "Sistem ringkas untuk kerja harian perniagaan.", url: "/#services", kw: "sistem perniagaan business kerja work" },
     { type: "service", badge: "available", titleEn: "Product design", titleMs: "Reka bentuk produk", descEn: "Design help for digital products.", descMs: "Bantuan reka bentuk untuk produk digital.", url: "/#services", kw: "design reka bentuk produk servis" },
     { type: "service", badge: "available", titleEn: "Maintenance and support", titleMs: "Penyelenggaraan dan sokongan", descEn: "Ongoing care for your app after release.", descMs: "Penjagaan berterusan untuk aplikasi anda selepas dikeluarkan.", url: "/#services", kw: "maintenance sokongan penyelenggaraan support bantuan" },
-    { type: "faq", badge: "info", titleEn: "Is MO. SCANNER free?", titleMs: "Adakah MO. SCANNER percuma?", descEn: "MO. SCANNER downloads without an account. Some optional tools use MC coins in a local wallet. No subscription.", descMs: "MO. SCANNER boleh dimuat turun tanpa akaun. Sesetengah alat pilihan menggunakan syiling MC dalam dompet setempat. Tiada langganan.", url: "/#faq", kw: "free percuma harga bayar kos subscription langganan syiling mc" },
-    { type: "faq", badge: "info", titleEn: "When does the download open?", titleMs: "Bilakah pautan muat turun dibuka?", descEn: "Version 1.0.2 is signed and checked. The official link opens after distribution approval. No date is promised here.", descMs: "Versi 1.0.2 telah ditandatangani dan disemak. Pautan rasmi dibuka selepas kelulusan pengedaran. Tiada tarikh dijanjikan di sini.", url: "/#faq", kw: "download muat turun bila when dibuka open tarikh date" },
+    { type: "faq", badge: "info", titleEn: "Is MO. SCANNER free?", titleMs: "Adakah MO. SCANNER percuma?", descEn: "No account or subscription is required. New exports may use MC coins in ads-enabled editions. The public download is pending.", descMs: "Akaun dan langganan tidak diperlukan. Eksport baharu mungkin menggunakan MC dalam edisi beriklan. Muat turun awam belum dibuka.", url: "/#faq", kw: "free percuma harga bayar kos subscription langganan syiling mc" },
+    { type: "faq", badge: "info", titleEn: "When does the download open?", titleMs: "Bilakah pautan muat turun dibuka?", descEn: "The verified development milestone is v1.0.17 (code 34), labelled TEST. It is not a public release. The official link opens after distribution approval. No date is promised here.", descMs: "Milestone pembangunan yang disahkan ialah v1.0.17 (kod 34), dilabel TEST. Ia bukan keluaran awam. Pautan rasmi dibuka selepas kelulusan pengedaran. Tiada tarikh dijanjikan di sini.", url: "/#faq", kw: "download muat turun bila when dibuka open tarikh date" },
     { type: "faq", badge: "info", titleEn: "Are my documents uploaded?", titleMs: "Adakah dokumen saya dimuat naik?", descEn: "No. Scanning, OCR and export happen on your device. The app asks for no account and sends no documents to a server.", descMs: "Tidak. Imbasan, OCR dan eksport berlaku pada peranti anda. Aplikasi tidak meminta akaun dan tidak menghantar dokumen ke pelayan.", url: "/#faq", kw: "upload muat naik dokumen privacy privasi selamat peranti device" },
     { type: "faq", badge: "info", titleEn: "Which phones are supported?", titleMs: "Telefon apa yang disokong?", descEn: "Android 8.0 and above. Checked on mid-range phones and newer Android versions.", descMs: "Android 8.0 dan ke atas. Disemak pada telefon kelas pertengahan dan versi Android yang lebih baharu.", url: "/#faq", kw: "android telefon phone sokongan supported versi version 8 15" },
     { type: "faq", badge: "info", titleEn: "Can I hire the studio for my own project?", titleMs: "Bolehkah saya upah studio untuk projek saya?", descEn: "Yes. We take Android app, business system and product design projects. Start in the services section.", descMs: "Ya. Kami menerima projek aplikasi Android, sistem kerja perniagaan dan reka bentuk produk. Mulakan di bahagian perkhidmatan.", url: "/#services", kw: "hire upah projek project studio kerja sama" },
-    { type: "faq", badge: "info", titleEn: "Does this website show ads?", titleMs: "Adakah laman ini menunjukkan iklan?", descEn: "On the Cloudflare site, Monetag In-Page Push ads can appear on the homepage. Where consent is required, ads wait for your choice. You can change it in Cookie settings.", descMs: "Di laman Cloudflare, iklan In-Page Push Monetag boleh muncul di halaman utama. Di kawasan yang memerlukan persetujuan, iklan menunggu pilihan anda. Anda boleh menukarnya dalam Tetapan kuki.", url: "/#faq", kw: "ads iklan monetag kuki cookie persetujuan consent" },
-    { type: "page", badge: "available", titleEn: "All apps (catalogue)", titleMs: "Semua aplikasi (katalog)", descEn: "The full studio catalogue: one ready app and five in development.", descMs: "Katalog penuh studio: satu aplikasi sedia dan lima sedang dibangunkan.", url: "/apps/", kw: "semua katalog aplikasi apps catalogue senarai" },
+    { type: "faq", badge: "info", titleEn: "Does this website show ads?", titleMs: "Adakah laman ini menunjukkan iklan?", descEn: "Website advertising is off. Google AdSense is planned after approval and applicable consent requirements are met.", descMs: "Pengiklanan laman web dimatikan. Google AdSense dirancang selepas kelulusan dan syarat persetujuan yang berkenaan dipenuhi.", url: "/#faq", kw: "ads iklan google kuki cookie persetujuan consent" },
+    { type: "page", badge: "available", titleEn: "All apps (catalogue)", titleMs: "Semua aplikasi (katalog)", descEn: "MO. SCANNER features, product screenshots and download status.", descMs: "Ciri MO. SCANNER, tangkapan skrin produk dan status muat turun.", url: "/apps/", kw: "semua katalog aplikasi apps catalogue senarai" },
+    { type: "page", badge: "available", titleEn: "About Us", titleMs: "Tentang Kami", descEn: "Our studio, products, development and services.", descMs: "Studio, produk, pembangunan dan perkhidmatan kami.", url: "/about/", kw: "about studio company tentang kami developer pembangun" },
+    { type: "page", badge: "available", titleEn: "Contact Us", titleMs: "Hubungi Kami", descEn: "Contact channels, enquiries and public issue feedback.", descMs: "Saluran hubungan, pertanyaan dan maklum balas isu awam.", url: "/contact/", kw: "contact hubungi enquiry pertanyaan email support" },
+    { type: "page", badge: "available", titleEn: "Website Privacy and Cookies", titleMs: "Privasi Laman dan Kuki", descEn: "How the website handles browser storage and planned advertising.", descMs: "Cara laman mengendalikan storan pelayar dan pengiklanan yang dirancang.", url: "/privacy/", kw: "privacy privasi cookies kuki consent persetujuan google adsense" },
     { type: "page", badge: "available", titleEn: "Support", titleMs: "Sokongan", descEn: "Help, privacy information and how to reach the studio.", descMs: "Bantuan, maklumat privasi dan cara menghubungi studio.", url: "/support/", kw: "support sokongan bantuan help contact hubungan privasi privacy" },
     { type: "page", badge: "available", titleEn: "MO. SCANNER privacy policy", titleMs: "Dasar privasi MO. SCANNER", descEn: "How MO. SCANNER handles your documents and data.", descMs: "Bagaimana MO. SCANNER mengendalikan dokumen dan data anda.", url: "/apps/mo-scanner/privacy/", kw: "privacy privasi dasar polisi data dokumen" },
     { type: "page", badge: "available", titleEn: "Install this website as an app", titleMs: "Pasang laman ini sebagai aplikasi", descEn: "Install MO.ARIFF AI Studio on your phone or computer, no store needed.", descMs: "Pasang MO.ARIFF AI Studio pada telefon atau komputer anda, tanpa kedai aplikasi.", url: "/#install-app", kw: "install pasang aplikasi app pwa telefon phone computer komputer" }
@@ -115,14 +128,14 @@
     tool: ["Tool", "Alatan"],
     service: ["Service", "Perkhidmatan"],
     faq: ["FAQ", "Soalan lazim"],
-    page: ["Page", "Halaman"]
+    page: ["Page", "Halaman"],
+    article: ["Guide", "Panduan"]
   };
   var BADGE_LABEL = {
     available: ["Available", "Tersedia"],
-    soon: ["Coming soon", "Akan datang"],
     info: ["Info", "Info"]
   };
-  var SUGGESTIONS = ["MO. SCANNER", "PDF", "Install", "Privacy", "Support", "Harga", "Coming soon", "QR"];
+  var SUGGESTIONS = ["MO. SCANNER", "PDF", "Install", "Privacy", "Support", "Harga", "OCR"];
 
   var RECENT_KEY = "moariff-recent-searches";
   function loadRecent() {
@@ -238,7 +251,7 @@
           var title = isMs() ? item.titleMs : item.titleEn;
           var desc = isMs() ? item.descMs : item.descEn;
           var badge = BADGE_LABEL[item.badge] || BADGE_LABEL.info;
-          var badgeCls = item.badge === "available" ? "badge-ok" : (item.badge === "soon" ? "badge-soon" : "badge-info");
+          var badgeCls = item.badge === "available" ? "badge-ok" : "badge-info";
           html += '<li><a class="search-result" role="option" aria-selected="' + (i === activeIndex ? "true" : "false") + '" data-search-url="' + esc(item.url) + '" data-search-q="' + esc(q) + '" href="' + esc(item.url) + '">' +
             '<span class="sr-ic" aria-hidden="true">' + resultIcon(item.type) + "</span>" +
             '<span class="sr-main"><span class="sr-title">' + highlight(title, q) + "</span>" +
@@ -565,8 +578,11 @@
       assistantBtn.addEventListener("click", function (event) {
         event.preventDefault();
         setActiveTab("assistant");
-        var fab = document.querySelector("[data-chat-open]");
-        if (fab) fab.click();
+        if (window.MOARIFF_ASSISTANT && window.MOARIFF_ASSISTANT.open) {
+          window.MOARIFF_ASSISTANT.open();
+        } else {
+          window.__moariffWantAssistant = true;
+        }
         setTimeout(syncTabFromHash, 600);
       });
     }
@@ -577,7 +593,7 @@
     if (location.pathname !== "/") {
       var path = location.pathname;
       if (path.indexOf("/apps") === 0) setActiveTab("apps");
-      else if (path === "/support/") setActiveTab("more");
+      else if (/^\/(?:support|about|contact|privacy|knowledge|journal)(?:\/|$)/.test(path)) setActiveTab("more");
       else setActiveTab("home");
     }
 
@@ -587,9 +603,9 @@
       if (params.get("open-search") === "1") openSearch(document.body);
       if (params.get("open-assistant") === "1") {
         setTimeout(function () {
-          var fab = document.querySelector("[data-chat-open]");
-          if (fab) fab.click();
-        }, 400);
+          if (window.MOARIFF_ASSISTANT && window.MOARIFF_ASSISTANT.open) window.MOARIFF_ASSISTANT.open();
+          else window.__moariffWantAssistant = true;
+        }, 100);
       }
     } catch (e) {}
 

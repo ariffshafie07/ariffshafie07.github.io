@@ -1,0 +1,143 @@
+/* WEB04.5 — MO. Web Tools + MO. Tutorials styles. Matches the site palette. */
+
+.tools-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1.2rem 0 0;
+}
+.tools-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: .35rem .85rem;
+  border-radius: 999px;
+  font-size: .84rem;
+  font-weight: 600;
+  color: #a5f3fc;
+  background: rgba(34, 211, 238, .08);
+  border: 1px solid rgba(34, 211, 238, .35);
+  text-decoration: none;
+}
+.tools-nav a:hover { background: rgba(139, 92, 246, .22); color: #fff; }
+
+.tool-panel { scroll-margin-top: 5rem; }
+.tool-panel h2 { margin-bottom: .35rem; }
+.tool-panel .tool-intro { color: var(--muted, #b8c2e0); margin-top: 0; }
+.tool-form { display: grid; gap: .8rem; margin-top: .9rem; }
+.tool-field { display: grid; gap: .3rem; font-size: .9rem; }
+.tool-field > span { font-weight: 600; }
+.tool-field input[type=text],
+.tool-field input[type=url],
+.tool-field input[type=number],
+.tool-field textarea,
+.tool-field select {
+  width: 100%;
+  min-height: 42px;
+  padding: .5rem .7rem;
+  border-radius: 12px;
+  color: #eef1ff;
+  background: rgba(4, 7, 15, .85);
+  border: 1px solid rgba(139, 92, 246, .45);
+  font: inherit;
+}
+.tool-field textarea { min-height: 84px; resize: vertical; }
+.tool-field input[type=file] {
+  width: 100%;
+  padding: .55rem;
+  border-radius: 12px;
+  border: 1px dashed rgba(34, 211, 238, .45);
+  background: rgba(4, 7, 15, .6);
+  color: #eef1ff;
+  font: inherit;
+}
+.tool-field input[type=range] { width: 100%; accent-color: #22d3ee; min-height: 32px; }
+.tool-row { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.tool-range-head { display: flex; justify-content: space-between; align-items: center; }
+.tool-range-head output { color: #a5f3fc; font-variant-numeric: tabular-nums; }
+.tool-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.tool-status { margin: .7rem 0 0; min-height: 1.4em; font-size: .9rem; line-height: 1.45; }
+.tool-status.is-ok { color: #a5f3fc; }
+.tool-status.is-err { color: #fda4af; }
+.tool-status.is-busy { color: #fde68a; }
+.tool-output { margin-top: .8rem; display: grid; gap: .6rem; }
+.tool-output img,
+.tool-output canvas {
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(139, 92, 246, .35);
+  background: #fff;
+}
+.tool-output img:not([hidden]),
+.tool-output canvas:not([hidden]) { display: block; }
+.tool-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .5rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #05070f !important;
+  background: linear-gradient(135deg, #a78bfa, #22d3ee);
+  text-decoration: none;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.tool-download[hidden] { display: none !important; }
+.tool-info { margin: 0; font-size: .84rem; color: var(--muted, #b8c2e0); overflow-wrap: anywhere; }
+.tool-output ul { margin: 0; padding-left: 1.2rem; font-size: .86rem; color: #dbe3ff; }
+.tool-note {
+  margin: .8rem 0 0;
+  padding: .6rem .8rem;
+  border-radius: 12px;
+  border: 1px solid rgba(34, 211, 238, .3);
+  background: rgba(34, 211, 238, .06);
+  font-size: .84rem;
+  color: #cfe8ff;
+}
+
+/* MO. Tutorials */
+.tutorial-steps { counter-reset: tstep; list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: .6rem; }
+.tutorial-steps li {
+  counter-increment: tstep;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: .65rem;
+  align-items: start;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.tutorial-steps li::before {
+  content: counter(tstep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: .78rem;
+  font-weight: 800;
+  color: #05070f;
+  background: linear-gradient(135deg, #a78bfa, #22d3ee);
+}
+.tutorial-card { display: grid; gap: .6rem; }
+.tutorial-card .tutorial-tag {
+  display: inline-block;
+  width: fit-content;
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #a5f3fc;
+  border: 1px solid rgba(34, 211, 238, .4);
+  background: rgba(34, 211, 238, .08);
+}
+.tutorial-card .tutorial-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .3rem; }
+.tutorial-shots { display: flex; gap: .8rem; overflow-x: auto; padding: .25rem 0 .5rem; }
+.tutorial-shots figure { margin: 0; flex: 0 0 auto; width: 148px; }
+.tutorial-shots img { width: 148px; height: auto; border-radius: 12px; border: 1px solid rgba(139, 92, 246, .35); }
+.tutorial-shots figcaption { font-size: .74rem; color: var(--muted, #b8c2e0); margin-top: .3rem; line-height: 1.35; }

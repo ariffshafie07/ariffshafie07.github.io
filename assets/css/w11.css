@@ -52,12 +52,9 @@ html.pwa-installed [data-install-section-link] { display: none !important; }
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   }
   body { padding-bottom: calc(var(--w11-nav-h) + var(--w11-safe)); }
-  .consent-banner { bottom: calc(var(--w11-nav-h) + var(--w11-safe)); }
   .chat-fab { bottom: calc(var(--w11-nav-h) + var(--w11-safe) + .7rem); }
   .to-top { bottom: calc(var(--w11-nav-h) + var(--w11-safe) + 4.6rem); }
   .chat { bottom: calc(var(--w11-nav-h) + var(--w11-safe) + 4.4rem); }
-  body.consent-open .chat-fab { bottom: calc(var(--w11-nav-h) + var(--w11-safe) + 5.2rem); }
-  body.consent-open .to-top { bottom: calc(var(--w11-nav-h) + var(--w11-safe) + 9.2rem); }
 }
 .bn-tab {
   position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -253,7 +250,7 @@ html.pwa-installed [data-install-section-link] { display: none !important; }
   .head-actions { gap: .35rem; }
   .icon-btn { width: 38px; height: 38px; }
   .header-row .brand { gap: .55rem; }
-  .header-row .brand-mark { width: 34px; height: 34px; }
+  .header-row .brand-mark { width: 38px; height: 38px; }
   .header-row .wordmark { font-size: .88rem; letter-spacing: .04em; }
   .header-row .wordmark span { font-size: .55rem; letter-spacing: .22em; margin-top: .28rem; }
   .header-row .lang button { font-size: .68rem; padding: .36rem .42rem; }
@@ -283,7 +280,6 @@ html.pwa-installed [data-install-section-link] { display: none !important; }
   .head-actions { gap: .35rem; }
   .icon-btn { width: 38px; height: 38px; }
   .header-row .brand { gap: .55rem; }
-  .header-row .brand-mark { width: 34px; height: 34px; }
   .header-row .wordmark { font-size: .88rem; letter-spacing: .04em; }
   .header-row .wordmark span { font-size: .55rem; letter-spacing: .22em; margin-top: .28rem; }
   .header-row .lang button { font-size: .68rem; padding: .36rem .42rem; }
@@ -335,13 +331,11 @@ html.pwa-installed [data-install-section-link] { display: none !important; }
 .studio-strip { grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr)); }
 .steps { grid-template-columns: repeat(auto-fit, minmax(min(12.5rem, 100%), 1fr)); }
 .download-panel .grid { grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr)) !important; }
-.hash, .hash code { overflow-wrap: anywhere; }
+.hash, .hash code, .steps code { overflow-wrap: anywhere; }
 .tab, .table { width: 100%; max-width: 100%; }
 .table-wrap { overflow-x: auto; max-width: 100%; }
 .tagline { overflow-wrap: break-word; }
 @media (max-width: 720px) {
-  .consent-text { flex-basis: auto; min-width: 0; }
-  .consent-text a { white-space: normal; }
 }
 
 /* --- Sheets and overlays: always inside the viewport ------------- */

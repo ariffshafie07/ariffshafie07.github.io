@@ -1,0 +1,129 @@
+/* WEB04.3 — cinematic & mobile UX refinement.
+   Loaded last so these rules win on ties. Keeps the purple-to-cyan identity. */
+
+/* ---------- Horizontal overflow guards ---------- */
+html { overflow-x: hidden; }
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
+.wrap, main, section, article, .card, .panel { min-width: 0; }
+.app-grid, .knowledge-grid, .quick-grid, .footer-grid { min-width: 0; }
+
+/* ---------- Product status pills: wrap, never push the layout wide ---------- */
+.pill {
+  white-space: normal;
+  max-width: 100%;
+  flex-wrap: wrap;
+  line-height: 1.35;
+  border-radius: 14px;
+  text-wrap: pretty;
+}
+.pill::before { flex: none; }
+.app-card .top { min-width: 0; }
+.app-card .top > div { flex: 1 1 auto; min-width: 0; }
+
+/* ---------- Intro: reliable on phones, smooth in and out ---------- */
+.intro {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+html.intro-pending .intro { animation: intro-fade-in .35s ease both; }
+@keyframes intro-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.intro-stage { animation: intro-stage-in .5s cubic-bezier(.22, .61, .36, 1) both; }
+@keyframes intro-stage-in {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+.intro-skip {
+  z-index: 3;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .55rem 1.15rem;
+  touch-action: manipulation;
+}
+.intro.morph .intro-stage { transform: none; }
+.intro.quick .intro-stage { opacity: 0; transform: translateY(-6px) scale(.985); transition: opacity .25s ease, transform .25s ease; }
+.intro.morph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, rgba(139, 92, 246, .28), rgba(34, 211, 238, .12) 45%, transparent 70%);
+  opacity: 0;
+  animation: intro-glow-out .6s ease forwards;
+}
+@keyframes intro-glow-out { from { opacity: .9; } to { opacity: 0; } }
+@media (max-width: 720px) {
+  .intro-mark { width: min(44vw, 13rem); height: min(44vw, 13rem); }
+  .intro-ring { width: min(19rem, 74vw); height: min(19rem, 74vw); margin: calc(min(19rem, 74vw) / -2) 0 0 calc(min(19rem, 74vw) / -2); }
+  .intro-name { letter-spacing: .16em; }
+}
+@media (max-width: 360px) {
+  .intro-tag { letter-spacing: .18em; }
+}
+@media (max-height: 560px) {
+  .intro-mark { width: min(34vh, 10rem); height: min(34vh, 10rem); }
+  .intro-ring { width: min(15rem, 32vh); height: min(15rem, 32vh); margin: calc(min(15rem, 32vh) / -2) 0 0 calc(min(15rem, 32vh) / -2); }
+  .intro-name { margin-top: .7rem; }
+  .intro-bar { margin-top: .8rem; }
+}
+
+/* ---------- Navigation, spacing and touch responsiveness ---------- */
+.menu-btn { min-width: 44px; min-height: 44px; touch-action: manipulation; }
+.header-row .lang button { min-height: 40px; touch-action: manipulation; }
+.brand { min-height: 44px; }
+.nav a { touch-action: manipulation; }
+.bottom-nav { padding-bottom: calc(.45rem + var(--w11-safe)); }
+.bn-tab { min-height: 50px; touch-action: manipulation; }
+.more-item, .search-result, .btn, .knowledge-read, .top, .icon-btn, .install-btn {
+  touch-action: manipulation;
+}
+.more-item { min-height: 46px; }
+.more-lang .lang button { min-height: 40px; min-width: 40px; }
+.more-sheet {
+  max-height: calc(100dvh - var(--w11-nav-h) - var(--w11-safe) - 2rem);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.search-body { overscroll-behavior: contain; }
+.nav a { padding-top: .9rem; padding-bottom: .9rem; }
+@media (hover: none) {
+  .btn:hover, .card:hover, .app-card:hover, .service:hover { transform: none; }
+  .card:hover { box-shadow: none; }
+}
+
+/* ---------- Knowledge Hub: quick access and readable cards ---------- */
+.quick-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.quick-grid a { min-height: 4.75rem; padding: .45rem .2rem; }
+@media (max-width: 680px) {
+  .quick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+  .quick-grid a { min-height: 4.25rem; font-size: .84rem; }
+}
+.section-head .btn { flex: none; }
+@media (max-width: 680px) {
+  .section-head .btn { width: 100%; }
+  .knowledge-card { padding: 1.05rem; }
+  .knowledge-read { min-height: 44px; display: inline-flex; align-items: center; }
+}
+.knowledge-figure img { max-width: 100%; height: auto; }
+.knowledge-article img { max-width: 100%; height: auto; }
+
+/* ---------- Small screens: keep header compact and inside the screen ---- */
+@media (max-width: 720px) {
+  .header-row { gap: .35rem; }
+  .header-row .brand { gap: .45rem; }
+  .header-row .wordmark { font-size: .84rem; }
+  .head-actions { gap: .3rem; }
+}
+@media (max-width: 374px) {
+  .header-row .brand-mark { width: 34px; height: 34px; }
+  .header-row .wordmark { font-size: .8rem; }
+}
+
+/* ---------- Reduced motion: intro is never shown ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.intro-pending .intro { display: none !important; }
+  html.intro-pending body { overflow: auto; }
+  .intro-stage, html.intro-pending .intro, .intro.morph::after { animation: none !important; }
+}

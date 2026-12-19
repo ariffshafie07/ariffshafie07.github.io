@@ -2,14 +2,12 @@
 <html lang="en" data-ms-title="MO.ARIFF AI Studio | Aplikasi Android rasmi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://res.oa.opera.com 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-zYFkcQh90Us+x6lVpM1YU6UupyjBhufs+iXrgkssaKU='; connect-src 'self' https://*.oa.opera.com https://*.adx.opera.com; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-fRi+xQoqCzisLOuJia9EdeyiV5mydRsCoBbCIixSdik=' 'sha256-J2ewyTkWRCiqQgHVLyTllYS3isQXsvUp3wIRMwBJ3jw='; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MO.ARIFF AI Studio | Official Android apps</title>
 <meta name="description" content="MO.ARIFF AI Studio is a digital product studio. We design and build reliable Android apps for documents, business and everyday work. Official home of MO. SCANNER.">
 <meta name="theme-color" content="#05070f">
 <link rel="canonical" href="https://ariffshafie07.github.io/">
-<link rel="alternate" hreflang="en" href="https://ariffshafie07.github.io/">
-<link rel="alternate" hreflang="ms" href="https://ariffshafie07.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MO.ARIFF AI Studio">
 <meta property="og:title" content="MO.ARIFF AI Studio | Official Android apps">
@@ -24,31 +22,46 @@
 <link rel="icon" href="/assets/img/mo-ariff-favicon-64.png" sizes="64x64" type="image/png">
 <link rel="icon" href="/assets/img/mo-ariff-favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/mo-ariff-touch-180.png">
-<link rel="stylesheet" href="/assets/css/site.css?v=w09cookie1">
-<link rel="stylesheet" href="/assets/css/w10.css?v=w117">
+<link rel="stylesheet" href="/assets/css/site.css?v=web04.7">
+<link rel="stylesheet" href="/assets/css/w10.css?v=web04.7">
 <script>document.documentElement.classList.add("js")</script>
 <script>
-/* W10 intro: play once per session, never for reduced-motion visitors. */
-try {
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduce && !sessionStorage.getItem("moariff-intro-w101")) {
-    document.documentElement.classList.add("intro-pending");
-  }
-} catch (e) {}
+/* WEB04.3 intro: play on each homepage load, never for reduced-motion visitors. */
+(function () {
+  var reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  if (reduce) return;
+  var root = document.documentElement;
+  root.classList.add("intro-pending");
+  /* Failsafe: a slow or blocked script must never trap the page. */
+  window.setTimeout(function () {
+    if (!root.classList.contains("intro-pending")) return;
+    var box = document.querySelector("[data-intro]");
+    root.classList.remove("intro-pending");
+    if (box) box.setAttribute("hidden", "");
+  }, 6000);
+})();
 </script>
-<script src="/assets/js/site.js?v=w12" defer></script>
-<script src="/assets/js/w10.js?v=w117" defer></script>
+<script src="/assets/js/site.js?v=web04.7" defer></script>
+<script src="/assets/js/w10.js?v=web04.7" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MO.ARIFF">
-<link rel="stylesheet" href="/assets/css/w11.css?v=w117">
-<link rel="stylesheet" href="/assets/css/w111.css?v=w117">
-<script src="/assets/js/w11.js?v=w118" defer></script>
-<script src="/assets/js/w111.js?v=w117" defer></script>
-<link rel="stylesheet" href="/assets/css/w114.css?v=w12">
-<script src="/assets/js/w114.js?v=w118" defer></script>
+<link rel="stylesheet" href="/assets/css/w11.css?v=web04.7">
+<link rel="stylesheet" href="/assets/css/w111.css?v=web04.7">
+<script src="/assets/js/w11.js?v=web04.7" defer></script>
+<script src="/assets/js/w111.js?v=web04.7" defer></script>
+<link rel="stylesheet" href="/assets/css/w114.css?v=web04.7">
+<script src="/assets/js/w114.js?v=web04.7" defer></script>
+<meta name="google-adsense-account" content="ca-pub-2910646253277082">
+<link rel="stylesheet" href="/assets/css/knowledge.css?v=web04.7">
+<link rel="stylesheet" href="/assets/css/web043.css?v=web04.7">
+<link rel="stylesheet" href="/assets/css/web044.css?v=web04.7">
+<script type="module" src="/assets/js/web044-moci.js?v=web04.7"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ariffshafie07.github.io/#organization","name":"MO.ARIFF AI Studio","url":"https://ariffshafie07.github.io/","logo":{"@type":"ImageObject","url":"https://ariffshafie07.github.io/assets/img/mo-ariff-logo-256.png"},"description":"Digital product studio in Malaysia. Android apps, browser tools and simple business systems.","slogan":"CINEMATIC MARKETING. POWERED BY AI."},{"@type":"WebSite","@id":"https://ariffshafie07.github.io/#website","name":"MO.ARIFF AI Studio","url":"https://ariffshafie07.github.io/","publisher":{"@id":"https://ariffshafie07.github.io/#organization"},"inLanguage":["en","ms"]}]}</script>
+<script src="/assets/js/web047-consent.js?v=web04.7" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-ms="Langkau ke kandungan">Skip to content</a>
@@ -65,7 +78,7 @@ try {
   <div class="intro-stage">
     <div class="intro-ring" aria-hidden="true"></div>
     <div class="intro-mark">
-      <img src="/assets/img/mo-ariff-logo-900.jpg" alt="MO.ARIFF AI Studio logo: metallic silver MA eagle emblem" width="300" height="300" decoding="async">
+      <img src="/assets/img/mo-ariff-logo-900.jpg" alt="MO.ARIFF AI Studio logo: metallic silver MA eagle emblem" width="300" height="300" decoding="sync">
       <span class="intro-sweep" aria-hidden="true"></span>
     </div>
     <div class="intro-copy">
@@ -86,12 +99,10 @@ try {
     <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-ms-aria-label="Buka menu" data-en-aria-label="Open menu"><span></span></button>
     <nav class="nav" id="site-nav" data-nav aria-label="Main navigation" data-ms-aria-label="Navigasi utama" data-en-aria-label="Main navigation">
       <a href="/" aria-current="page" data-ms="Utama">Home</a>
-      <a href="#studio" data-ms="Studio">Studio</a>
-      <a href="#apps" data-ms="Aplikasi">Apps</a>
-      <a href="#services" data-ms="Perkhidmatan">Services</a>
-      <a href="#tools" data-ms="Alatan">Utilities</a>
-      <a href="#faq">FAQ</a>
-      <a href="/support/" data-ms="Sokongan">Support</a>
+      <a href="/apps/" data-ms="Aplikasi">Apps</a>
+      <a href="/about/" data-ms="Tentang Kami">About</a>
+      <a href="/knowledge/" data-ms="Panduan">Knowledge</a>
+      <a href="/contact/" data-ms="Hubungi">Contact</a>
     </nav>
     <div class="head-actions"><button class="icon-btn" type="button" data-search-open aria-label="Search" data-ms-aria-label="Carian" data-en-aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button><button class="install-btn" type="button" data-install-open aria-label="Install app" data-ms-aria-label="Pasang aplikasi" data-en-aria-label="Install app"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-ms="Pasang aplikasi">Install app</span></button></div>
     <div class="lang" role="group" aria-label="Language">
@@ -113,14 +124,14 @@ try {
           <a class="btn btn-primary" href="#apps" data-ms="Terokai produk">Explore the products</a>
           <a class="btn btn-ghost" href="#services" data-ms="Kerja dengan kami">Work with us</a>
         </div>
-        <p class="hero-note"><span class="dot" aria-hidden="true"></span><span data-ms="MO. SCANNER v1.0.2 ditandatangani dan disemak. Muat turun dibuka selepas kelulusan.">MO. SCANNER v1.0.2 is signed and checked. The download opens after approval.</span></p>
+        <p class="hero-note"><span class="dot" aria-hidden="true"></span><span data-ms="MO. SCANNER milestone pembangunan TEST v1.0.17 (kod 34). Bukan keluaran awam. Muat turun dibuka selepas kelulusan.">MO. SCANNER development TEST milestone v1.0.17 (code 34). Not a public release. The download opens after approval.</span></p>
       </div>
       <div class="hero-art" data-tilt role="img" aria-label="MO.ARIFF AI Studio logo: metallic silver MA eagle emblem" title="Tap for a light pulse">
         <span class="hero-glow" aria-hidden="true"></span>
         <span class="logo-shadow" aria-hidden="true"></span>
         <span class="logo-ring" aria-hidden="true"><i class="arc"></i><i class="lp" style="left:50%;top:-2%"></i><i class="lp" style="left:84%;top:16%;animation-delay:-2.5s;animation-duration:11s"></i><i class="lp" style="left:99%;top:54%;animation-delay:-5s"></i><i class="lp" style="left:80%;top:88%;animation-delay:-1.2s;animation-duration:10s"></i><i class="lp" style="left:48%;top:101%;animation-delay:-3.8s"></i><i class="lp" style="left:14%;top:82%;animation-delay:-6.5s;animation-duration:12s"></i><i class="lp" style="left:1%;top:44%;animation-delay:-4.4s"></i></span>
         <div class="logo-3d">
-          <img class="hero-mark" src="/assets/img/mo-ariff-logo-900.jpg" alt="MO.ARIFF AI Studio logo: metallic silver MA eagle emblem inside a purple to cyan ring" width="900" height="900" fetchpriority="high" decoding="async">
+          <img class="hero-mark" src="/assets/img/mo-ariff-logo-900.jpg" alt="MO.ARIFF AI Studio logo: metallic silver MA eagle emblem inside a purple to cyan ring" width="900" height="900" fetchpriority="high" decoding="sync">
           <span class="logo-shade" aria-hidden="true"></span>
           <span class="logo-sheen" aria-hidden="true"></span>
           <span class="logo-tint logo-tint-p" aria-hidden="true"></span>
@@ -134,7 +145,7 @@ try {
   </section>
   <section class="wrap quick-home" aria-labelledby="quick-title">
     <h2 id="quick-title" data-ms="Akses pantas">Quick access</h2>
-    <div class="quick-grid"><a href="#apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span data-ms="Aplikasi">Apps</span></a><a href="#tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l8-8m-4-6 3 3 4-4m-4 4 3 3 5-5"/></svg><span data-ms="Alatan">Tools</span></a><a href="#services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM8 8V4h8v4M4 13h16"/></svg><span data-ms="Perkhidmatan">Services</span></a><a href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4zM10 8a2 2 0 1 1 3 2l-1 1m0 3h.01"/></svg><span data-ms="Soalan lazim">FAQ</span></a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0M4 13v4h3v-4zm16 0v4h-3v-4zm-3 4-4 3"/></svg><span data-ms="Sokongan">Support</span></a></div>
+    <div class="quick-grid"><a href="#apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span data-ms="Aplikasi">Apps</span></a><a href="#tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l8-8m-4-6 3 3 4-4m-4 4 3 3 5-5"/></svg><span data-ms="Alatan">Tools</span></a><a href="#services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM8 8V4h8v4M4 13h16"/></svg><span data-ms="Perkhidmatan">Services</span></a><a href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4zM10 8a2 2 0 1 1 3 2l-1 1m0 3h.01"/></svg><span data-ms="Soalan lazim">FAQ</span></a><a href="/support/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0M4 13v4h3v-4zm16 0v4h-3v-4zm-3 4-4 3"/></svg><span data-ms="Sokongan">Support</span></a><a href="/knowledge/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22zM20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22z"/></svg><span data-ms="Panduan">Knowledge</span></a></div>
   </section>
   <section class="wrap featured-home" aria-labelledby="featured-title">
     <h2 id="featured-title" data-ms="Aplikasi pilihan">Featured app</h2>
@@ -177,7 +188,7 @@ try {
         </article>
       </div>
       <div class="studio-strip reveal">
-        <div><b data-ms="Diperiksa pada peranti">Checked on devices</b><span data-ms="Android 8.0 hingga 15">Android 8.0 to 15</span></div>
+        <div><b data-ms="Dibina untuk Android">Built for Android</b><span data-ms="Android 8.0 dan ke atas">Android 8.0 and later</span></div>
         <div><b data-ms="Tiada akaun">No account</b><span data-ms="Buka dan mula">Open and start</span></div>
         <div><b data-ms="Data kekal setempat">Data stays local</b><span data-ms="Fail anda, peranti anda">Your files, your device</span></div>
         <div><b data-ms="Dibina di Malaysia">Built in Malaysia</b><span data-ms="Sokongan dalam EN dan BM">Support in EN and BM</span></div>
@@ -191,7 +202,7 @@ try {
         <div>
           <p class="kicker" data-ms="Katalog">The catalogue</p>
           <h2 data-ms="Keluaran studio">Studio releases</h2>
-          <p data-ms="MO. SCANNER sedia untuk dikeluarkan. Lima lagi aplikasi sedang dibangunkan.">MO. SCANNER is ready for release. Five more apps are in development.</p>
+          <p data-ms="MO. SCANNER mengimbas, menyunting dan mengeksport dokumen pada Android. Muat turun awam menunggu kelulusan.">MO. SCANNER scans, edits and exports documents on Android. Public download pending approval.</p>
         </div>
         <a class="btn btn-ghost" href="/apps/" data-ms="Buka katalog">Open catalogue</a>
       </div>
@@ -207,13 +218,13 @@ try {
           </div>
           <div class="phone-dots" role="group" aria-label="Preview screens" data-ms-aria-label="Pratonton skrin" data-en-aria-label="Preview screens">
             <button type="button" class="on" data-phone-go="0" data-src="/assets/shots/19539.webp" data-alt="MO. SCANNER home screen with quick tools and recent documents" aria-label="Home screen" data-ms-aria-label="Skrin utama" data-en-aria-label="Home screen"></button>
-            <button type="button" data-phone-go="1" data-src="/assets/shots/19540.webp" data-alt="MO. SCANNER all tools list" aria-label="All tools" data-ms-aria-label="Semua alat" data-en-aria-label="All tools"></button>
-            <button type="button" data-phone-go="2" data-src="/assets/shots/19543.webp" data-alt="MO. SCANNER local coin wallet screen" aria-label="MC wallet" data-ms-aria-label="Dompet MC" data-en-aria-label="MC wallet"></button>
+            <button type="button" data-phone-go="1" data-src="/assets/shots/19541.webp" data-alt="MO. SCANNER all tools list" aria-label="All tools" data-ms-aria-label="Semua alat" data-en-aria-label="All tools"></button>
+            <button type="button" data-phone-go="2" data-src="/assets/shots/19540.webp" data-alt="MO. SCANNER local coin wallet screen" aria-label="MC wallet" data-ms-aria-label="Dompet MC" data-en-aria-label="MC wallet"></button>
           </div>
           <p class="stage-hint" data-ms="Ketik titik untuk menukar skrin. Imej sebenar daripada binaan ujian.">Tap a dot to change the screen. Real images from the test build.</p>
         </div>
         <div class="stage-copy">
-          <p class="pill live" data-ms="Sedia untuk dikeluarkan">Ready for release</p>
+          <p class="pill live" data-ms="Menunggu kelulusan pengedaran">Awaiting distribution approval</p>
           <h3>MO. SCANNER</h3>
           <p data-ms="Imbas, sunting dan eksport dokumen. 16 alat dokumen, OCR di luar talian, tandatangan dan dompet syiling setempat. Semua kerja berlaku pada peranti anda.">Scan, edit and export documents. 16 document tools, offline OCR, signing and a local coin wallet. All the work happens on your device.</p>
           <details class="fold" open>
@@ -240,11 +251,11 @@ try {
             <img class="icon" src="/assets/img/mo-scanner-icon-256.png" alt="" width="52" height="52">
             <div>
               <h3>MO. SCANNER</h3>
-              <p class="pill live" data-ms="Sedia untuk dikeluarkan">Ready for release</p>
+              <p class="pill live" data-ms="Menunggu kelulusan pengedaran">Awaiting distribution approval</p>
             </div>
           </div>
           <p data-ms="Imbas, sunting dan eksport dokumen. 16 alat dokumen, OCR di luar talian, tandatangan dan dompet syiling setempat.">Scan, edit and export documents. 16 document tools, offline OCR, signing and a local coin wallet.</p>
-          <div class="meta"><span>v1.0.2 · code 19</span><span data-ms="57.1 MB">57.1 MB</span><span>Android 8.0+</span></div>
+          <div class="meta"><span data-ms="TEST pembangunan v1.0.17">Development TEST v1.0.17</span><span data-ms="Kod 34">Code 34</span><span>Android 8.0+</span></div>
           <details class="fold">
             <summary data-ms="Ciri dan butiran">Features and details</summary>
             <div class="fold-body">
@@ -259,91 +270,6 @@ try {
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </a>
         </article>
-
-        <article class="card app-card reveal" data-card>
-          <div class="top">
-            <span class="icon future" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 8v11h16V8M9 8V5h6v3"/></svg>
-            </span>
-            <div>
-              <h3>MO. BIZ</h3>
-              <p class="pill soon" data-ms="Dalam pembangunan">In development</p>
-            </div>
-          </div>
-          <p data-ms="Ruang kerja perniagaan untuk pasukan kecil: rekod, invois dan operasi harian di satu tempat.">A business workspace for small teams: records, invoices and daily operations in one place.</p>
-          <details class="fold">
-            <summary data-ms="Apa yang dirancang">What is planned</summary>
-            <div class="fold-body"><p data-ms="Skop masih dikaji. Tiada binaan diterbitkan dan tiada tarikh ditetapkan. Butiran di sini akan berubah sebelum sebarang keluaran.">Scope is under review. No build is published and no date is set. Details here will change before any release.</p></div>
-          </details>
-        </article>
-
-        <article class="card app-card reveal" data-card>
-          <div class="top">
-            <span class="icon future" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a14 14 0 0 1 0 16 14 14 0 0 1 0-16Z"/></svg>
-            </span>
-            <div>
-              <h3>ARA Personal</h3>
-              <p class="pill soon" data-ms="Dalam pembangunan">In development</p>
-            </div>
-          </div>
-          <p data-ms="Pembantu peribadi untuk tugasan harian. Dalam pembangunan.">A personal assistant for everyday tasks. In development.</p>
-          <details class="fold">
-            <summary data-ms="Status">Status</summary>
-            <div class="fold-body"><p data-ms="Aplikasi ini dalam pembangunan. Tiada muat turun tersedia lagi.">This app is in development. No download is available yet.</p></div>
-          </details>
-        </article>
-
-        <article class="card app-card reveal" data-card>
-          <div class="top">
-            <span class="icon future" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 8v11h16V8M9 8V5h6v3"/></svg>
-            </span>
-            <div>
-              <h3>ARA Business</h3>
-              <p class="pill soon" data-ms="Dalam pembangunan">In development</p>
-            </div>
-          </div>
-          <p data-ms="Pembantu untuk kerja perniagaan kecil. Dalam pembangunan.">An assistant for small business work. In development.</p>
-          <details class="fold">
-            <summary data-ms="Status">Status</summary>
-            <div class="fold-body"><p data-ms="Aplikasi ini dalam pembangunan. Tiada muat turun tersedia lagi.">This app is in development. No download is available yet.</p></div>
-          </details>
-        </article>
-
-        <article class="card app-card reveal" data-card>
-          <div class="top">
-            <span class="icon future" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a14 14 0 0 1 0 16 14 14 0 0 1 0-16Z"/></svg>
-            </span>
-            <div>
-              <h3>MO. BROWSER</h3>
-              <p class="pill soon" data-ms="Dalam pembangunan">In development</p>
-            </div>
-          </div>
-          <p data-ms="Pelayar Android yang bersih dan peribadi. Dalam pembangunan.">A clean, private browser for Android. In development.</p>
-          <details class="fold">
-            <summary data-ms="Status">Status</summary>
-            <div class="fold-body"><p data-ms="Aplikasi ini dalam pembangunan. Tiada muat turun tersedia lagi.">This app is in development. No download is available yet.</p></div>
-          </details>
-        </article>
-
-        <article class="card app-card reveal" data-card>
-          <div class="top">
-            <span class="icon future" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.2 3.4 7.6 8 9 4.6-1.4 8-4.8 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5L16 9.5"/></svg>
-            </span>
-            <div>
-              <h3>MO. AD BLOCKER</h3>
-              <p class="pill soon" data-ms="Dalam pembangunan">In development</p>
-            </div>
-          </div>
-          <p data-ms="Kurang gangguan semasa anda membaca di Android. Dalam pembangunan.">Fewer interruptions while you read on Android. In development.</p>
-          <details class="fold">
-            <summary data-ms="Status">Status</summary>
-            <div class="fold-body"><p data-ms="Aplikasi ini dalam pembangunan. Tiada muat turun tersedia lagi.">This app is in development. No download is available yet.</p></div>
-          </details>
-        </article>
       </div>
     </div>
   </section>
@@ -354,72 +280,73 @@ try {
         <div>
           <p class="kicker" data-ms="Di dalam aplikasi">Inside the app</p>
           <h2 data-ms="Skrin sebenar, bukan olok-olok">Real screens, not mock-ups</h2>
-          <p data-ms="Diambil pada peranti ujian daripada binaan MO. SCANNER. Buka mana-mana skrin pada saiz penuh di halaman produk.">Captured on a test device from the MO. SCANNER build. Open any screen at full size on the product page.</p>
+          <p data-ms="Tangkapan skrin TEST MO. SCANNER terdahulu, bukan binaan awam semasa. Sebarang iklan yang kelihatan berada dalam tangkapan aplikasi lama, bukan iklan laman. Buka mana-mana skrin pada saiz penuh di halaman produk.">Earlier MO. SCANNER TEST screenshots, not a current public build. Any ad shown is inside the historical app capture, not a website ad. Open any screen at full size on the product page.</p>
         </div>
         <a class="btn btn-ghost" href="/apps/mo-scanner/#gallery" data-ms="Buka galeri">Open gallery</a>
       </div>
       <p class="shots-hint" data-ms="Leret untuk melihat lebih banyak skrin. Ketik skrin untuk membesarkannya.">Swipe to see more screens. Tap a screen to enlarge it.</p>
       <div class="shots">
         <figure class="shot reveal">
-          <button type="button" data-shot data-full="/assets/shots/19539.webp" data-caption="Home">
+          <button type="button" data-shot data-full="/assets/shots/19539.webp" data-caption="Home" data-caption-ms="Utama">
             <img src="/assets/shots/19539.webp" alt="MO. SCANNER home screen with quick tools and recent documents" width="691" height="1536" loading="lazy" decoding="async">
             <span class="zoom" aria-hidden="true">+</span>
           </button>
           <figcaption data-ms="Utama">Home</figcaption>
         </figure>
         <figure class="shot reveal">
-          <button type="button" data-shot data-full="/assets/shots/19540.webp" data-caption="All tools">
-            <img src="/assets/shots/19540.webp" alt="MO. SCANNER list of all document tools" width="691" height="1536" loading="lazy" decoding="async">
-            <span class="zoom" aria-hidden="true">+</span>
-          </button>
-          <figcaption data-ms="Semua alat">All tools</figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <button type="button" data-shot data-full="/assets/shots/19541.webp" data-caption="Home, dark theme">
-            <img src="/assets/shots/19541.webp" alt="MO. SCANNER home screen in the dark theme" width="691" height="1536" loading="lazy" decoding="async">
-            <span class="zoom" aria-hidden="true">+</span>
-          </button>
-          <figcaption data-ms="Utama, tema gelap">Home, dark theme</figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <button type="button" data-shot data-full="/assets/shots/19543.webp" data-caption="MC wallet">
-            <img src="/assets/shots/19543.webp" alt="MO. SCANNER local coin wallet screen" width="691" height="1536" loading="lazy" decoding="async">
+          <button type="button" data-shot data-full="/assets/shots/19540.webp" data-caption="MC wallet" data-caption-ms="Dompet MC">
+            <img src="/assets/shots/19540.webp" alt="MO. SCANNER light-theme coin wallet" width="691" height="1536" loading="lazy" decoding="async">
             <span class="zoom" aria-hidden="true">+</span>
           </button>
           <figcaption data-ms="Dompet MC">MC wallet</figcaption>
         </figure>
         <figure class="shot reveal">
-          <button type="button" data-shot data-full="/assets/shots/19542.webp" data-caption="Document view">
-            <img src="/assets/shots/19542.webp" alt="MO. SCANNER document view with page tools" width="691" height="1536" loading="lazy" decoding="async">
+          <button type="button" data-shot data-full="/assets/shots/19541.webp" data-caption="All tools" data-caption-ms="Semua alat">
+            <img src="/assets/shots/19541.webp" alt="MO. SCANNER light-theme All tools screen" width="691" height="1536" loading="lazy" decoding="async">
             <span class="zoom" aria-hidden="true">+</span>
           </button>
-          <figcaption data-ms="Paparan dokumen">Document view</figcaption>
+          <figcaption data-ms="Semua alat">All tools</figcaption>
         </figure>
         <figure class="shot reveal">
-          <button type="button" data-shot data-full="/assets/shots/19544.webp" data-caption="Scan capture">
-            <img src="/assets/shots/19544.webp" alt="MO. SCANNER camera capture screen for a document" width="691" height="1536" loading="lazy" decoding="async">
+          <button type="button" data-shot data-full="/assets/shots/19543.webp" data-caption="Home, dark theme" data-caption-ms="Utama, tema gelap">
+            <img src="/assets/shots/19543.webp" alt="MO. SCANNER dark-theme home screen" width="691" height="1536" loading="lazy" decoding="async">
             <span class="zoom" aria-hidden="true">+</span>
           </button>
-          <figcaption data-ms="Tangkapan imbasan">Scan capture</figcaption>
+          <figcaption data-ms="Utama, tema gelap">Home, dark theme</figcaption>
         </figure>
         <figure class="shot reveal">
-          <button type="button" data-shot data-full="/assets/shots/19545.webp" data-caption="Export options">
-            <img src="/assets/shots/19545.webp" alt="MO. SCANNER export options for PDF and images" width="691" height="1536" loading="lazy" decoding="async">
+          <button type="button" data-shot data-full="/assets/shots/19542.webp" data-caption="More PDF tools" data-caption-ms="Alat PDF tambahan">
+            <img src="/assets/shots/19542.webp" alt="MO. SCANNER light-theme additional PDF tools" width="691" height="1536" loading="lazy" decoding="async">
             <span class="zoom" aria-hidden="true">+</span>
           </button>
-          <figcaption data-ms="Pilihan eksport">Export options</figcaption>
+          <figcaption data-ms="Alat PDF tambahan">More PDF tools</figcaption>
         </figure>
         <figure class="shot reveal">
-          <button type="button" data-shot data-full="/assets/shots/19546.webp" data-caption="Settings">
-            <img src="/assets/shots/19546.webp" alt="MO. SCANNER settings screen" width="691" height="1536" loading="lazy" decoding="async">
+          <button type="button" data-shot data-full="/assets/shots/19544.webp" data-caption="MC wallet, dark theme" data-caption-ms="Dompet MC, tema gelap">
+            <img src="/assets/shots/19544.webp" alt="MO. SCANNER dark-theme coin wallet" width="691" height="1536" loading="lazy" decoding="async">
             <span class="zoom" aria-hidden="true">+</span>
           </button>
-          <figcaption data-ms="Tetapan">Settings</figcaption>
+          <figcaption data-ms="Dompet MC, tema gelap">MC wallet, dark theme</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <button type="button" data-shot data-full="/assets/shots/19545.webp" data-caption="All tools, dark theme" data-caption-ms="Semua alat, tema gelap">
+            <img src="/assets/shots/19545.webp" alt="MO. SCANNER dark-theme All tools screen" width="691" height="1536" loading="lazy" decoding="async">
+            <span class="zoom" aria-hidden="true">+</span>
+          </button>
+          <figcaption data-ms="Semua alat, tema gelap">All tools, dark theme</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <button type="button" data-shot data-full="/assets/shots/19546.webp" data-caption="More PDF tools, dark theme" data-caption-ms="Alat PDF tambahan, tema gelap">
+            <img src="/assets/shots/19546.webp" alt="MO. SCANNER dark-theme additional PDF tools" width="691" height="1536" loading="lazy" decoding="async">
+            <span class="zoom" aria-hidden="true">+</span>
+          </button>
+          <figcaption data-ms="Alat PDF tambahan, tema gelap">More PDF tools, dark theme</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
+  <section class="section" id="knowledge-hub"><div class="wrap"><div class="section-head"><div><h2 data-ms="MO. Knowledge Hub">MO. Knowledge Hub</h2><p data-ms="Panduan dwibahasa praktikal tentang imbasan, pengurusan dokumen, rekod perniagaan kecil dan pembangunan perisian kami. Mulakan dengan tugas yang ingin diselesaikan.">Practical bilingual guides to scanning, handling documents, small-business records and our software development. Start with a task you want to complete.</p></div><a href="/knowledge/" class="btn btn-primary" data-ms="Terokai semua panduan">Explore all guides</a></div><div class="knowledge-grid"><article class="panel knowledge-card"><h3 data-ms="Imbas dokumen kertas pada Android">Scan paper documents on Android</h3><p data-ms="Tukar resit, borang atau surat kertas kepada salinan digital yang boleh dibaca. Imbasan yang baik bermula sebelum anda menekan pengatup.">Turn a paper receipt, form or letter into a readable digital copy. A good scan starts before you tap the shutter.</p><a href="/knowledge/android-document-scanning/" class="knowledge-read" data-ms="Baca panduan">Read guide</a></article><article class="panel knowledge-card"><h3 data-ms="Jejak jualan, kos dan untung harian">Track daily sales, costs and profit</h3><p data-ms="Hari dengan banyak pesanan tidak semestinya hari yang menguntungkan. Rekod jualan, kos dan wang sebenar diterima secara berasingan.">A day with many orders is not necessarily a profitable day. Record the sale, its cost and the money actually received separately.</p><a href="/knowledge/small-business-profit/" class="knowledge-read" data-ms="Baca panduan">Read guide</a></article><article class="panel knowledge-card"><h3 data-ms="Mereka bentuk kesan interaksi MO. MAGIC">Designing MO. MAGIC interaction effects</h3><p data-ms="Kesan interaksi premium perlu mengesahkan ketikan tanpa melambatkan tugas, mengalih perhatian daripada kandungan atau membebankan telefon.">A premium interaction effect should confirm a tap without delaying a task, distracting from content or making a phone work too hard.</p><a href="/knowledge/magic-ux-development/" class="knowledge-read" data-ms="Baca panduan">Read guide</a></article><article class="panel knowledge-card"><h3 data-ms="Membina perisian berguna dengan bajet infrastruktur RM0">Building useful software with an RM0 infrastructure budget</h3><p data-ms="Strategi pembangunan studio semasa bermula dengan produk kecil yang boleh diuji dan pengehosan statik, bukan membeli infrastruktur sebelum keperluan terbukti.">Our studio’s current development strategy starts with small, testable products and static hosting rather than buying infrastructure before the need is proven.</p><a href="/knowledge/rm0-development-journey/" class="knowledge-read" data-ms="Baca panduan">Read guide</a></article></div><div class="actions"><a href="/journal/" class="btn btn-ghost" data-ms="Jurnal Pembangunan">Development Journal</a></div></div></section>
   <section class="section" id="services">
     <div class="wrap">
       <div class="section-head reveal">
@@ -481,50 +408,44 @@ try {
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <p class="kicker" data-ms="Pusat utiliti">Utility centre</p>
-          <h2 data-ms="Alatan pelayar, langkah demi langkah">Browser tools, step by step</h2>
-          <p data-ms="Kami sedang membina alatan ringan yang berjalan terus dalam pelayar. Tiada satu pun alatan pelayar tersedia hari ini. Senarai di bawah menunjukkan apa yang sedang dibina dan apa yang masih dalam rancangan.">We are building small tools that run in the browser. No browser tool is available today. The list below shows what is in build and what is still planned.</p>
+          <p class="kicker">MO. SCANNER</p>
+          <h2 data-ms="Panduan alatan dokumen">Document tool guides</h2>
+          <p data-ms="Aliran kerja ini menggunakan MO. SCANNER pada Android. Anda boleh membaca panduan dan melihat skrin aplikasi sebelum muat turun awam dibuka.">These workflows use MO. SCANNER on Android. You can read the guide and view app screens while the public download is pending.</p>
         </div>
-      </div>
-      <div class="tool-note reveal">
-        <span class="pill soon" data-ms="Belum tersedia">Not available yet</span>
-        <p data-ms="Senarai ini jujur: tiada alatan pelayar boleh digunakan lagi. MO. SCANNER di Android sudah menyediakan alat dokumen hari ini.">This list is honest: no browser tool can be used yet. MO. SCANNER on Android already provides document tools today.</p>
-        <a class="btn btn-ghost" href="/apps/mo-scanner/" data-ms="Lihat MO. SCANNER">See MO. SCANNER</a>
+        <a class="btn btn-ghost" href="/apps/mo-scanner/#features" data-ms="Lihat ciri aplikasi">See app features</a>
       </div>
       <div class="grid tool-grid">
         <article class="card tool reveal">
-          <span class="pill build" data-ms="Sedang dibina">In build</span>
-          <h3 data-ms="Alatan PDF">PDF utilities</h3>
-          <p data-ms="Gabung, pisah dan mampatkan fail PDF dalam pelayar, tanpa memuat naik fail ke pelayan.">Merge, split and compress PDF files in the browser, without sending files to a server.</p>
+          <h3 data-ms="Imbas resit kepada PDF">Scan receipts to PDF</h3>
+          <p data-ms="Ratakan resit dan letakkan di atas latar yang berbeza warna. Imbas setiap resit, semak tepi dan susunan halaman dalam pratonton, kemudian eksport sebagai satu PDF.">Flatten each receipt and place it against a contrasting background. Scan the receipts, check the edges and page order in preview, then export one PDF.</p>
         </article>
         <article class="card tool reveal">
-          <span class="pill plan" data-ms="Dalam rancangan">Planned</span>
-          <h3 data-ms="Penukaran imej">Image conversion</h3>
-          <p data-ms="Tukar JPG, PNG dan WebP dengan kawalan kualiti yang jelas.">Convert JPG, PNG and WebP with clear quality control.</p>
+          <h3 data-ms="Salin teks dengan OCR">Copy text with OCR</h3>
+          <p data-ms="Buka imbasan yang jelas atau import imej, kemudian jalankan OCR pada peranti. Bandingkan nama, tarikh dan jumlah dengan dokumen asal sebelum menggunakan teks itu.">Open a clear scan or import an image, then run on-device OCR. Compare names, dates and totals with the original before using the recognized text.</p>
         </article>
         <article class="card tool reveal">
-          <span class="pill plan" data-ms="Dalam rancangan">Planned</span>
-          <h3 data-ms="Mampatan imej">Image compression</h3>
-          <p data-ms="Kecilkan saiz imej untuk laman web dan e-mel tanpa kehilangan keterlihatan.">Shrink images for websites and email without losing clarity.</p>
+          <h3 data-ms="Sediakan PDF untuk dihantar">Prepare a PDF to share</h3>
+          <p data-ms="Gabungkan atau pisahkan halaman mengikut keperluan. Semak susunan dan pratonton setiap halaman, kemudian eksport salinan akhir dan pastikan ia boleh dibuka sebelum dihantar.">Merge or split pages as needed. Check the order and preview each page, then export a final copy and confirm it opens before sending it.</p>
         </article>
-        <article class="card tool reveal">
-          <span class="pill plan" data-ms="Dalam rancangan">Planned</span>
-          <h3 data-ms="Penjana kod QR">QR code generation</h3>
-          <p data-ms="Jana kod QR untuk pautan, teks dan kenalan perniagaan.">Generate QR codes for links, text and business contacts.</p>
-        </article>
-        <article class="card tool reveal">
-          <span class="pill plan" data-ms="Dalam rancangan">Planned</span>
-          <h3 data-ms="Produktiviti perniagaan">Business productivity</h3>
-          <p data-ms="Templat invois, senarai semak dan penukar unit untuk kerja harian.">Invoice templates, checklists and unit converters for daily work.</p>
-        </article>
-        <article class="card tool reveal tool-soon">
-          <span class="pill plan" data-ms="Maklumkan saya">Tell me when it is ready</span>
-          <h3 data-ms="Ikut perkembangan">Follow progress</h3>
-          <p data-ms="Tanya MO. Assistant di penjuru skrin, atau hantar topik melalui halaman perkhidmatan.">Ask MO. Assistant in the corner of the screen, or send a topic through the services section.</p>
-          <a class="more" href="#contact"><span data-ms="Hantar topik">Send a topic</span>
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-          </a>
-        </article>
+      </div>
+      <div class="web-tools-block" style="margin-top:1.5rem">
+        <div class="section-head">
+          <div>
+            <p class="kicker" data-ms="Baharu · Dalam pelayar">New · In-browser</p>
+            <h3 data-ms="MO. Web Tools">MO. Web Tools</h3>
+            <p data-ms="Enam alat percuma yang berjalan pada peranti anda: tukar imej, mampatkan imej, kod QR, imej ke PDF, gabung PDF dan mampat PDF. Tiada muat naik dan tiada akaun.">Six free tools that run on your device: image convert, image compress, QR code, image to PDF, PDF merge and PDF compress. No upload and no account.</p>
+          </div>
+          <a class="btn btn-primary" href="/tools/" data-ms="Buka MO. Web Tools">Open MO. Web Tools</a>
+        </div>
+        <div class="grid tool-grid">
+          <a class="card tool" href="/tools/#convert"><h3 data-ms="Tukar format imej">Image format conversion</h3><p data-ms="PNG, JPEG atau WebP.">PNG, JPEG or WebP.</p></a>
+          <a class="card tool" href="/tools/#compress"><h3 data-ms="Mampatkan imej">Image compression</h3><p data-ms="Saiz lebih kecil dengan pratonton.">Smaller files with a preview.</p></a>
+          <a class="card tool" href="/tools/#qr"><h3 data-ms="Kod QR">QR code generation</h3><p data-ms="Untuk pautan, teks atau maklumat kedai.">For links, text or shop details.</p></a>
+          <a class="card tool" href="/tools/#img-pdf"><h3 data-ms="Imej ke PDF">Image to PDF</h3><p data-ms="Beberapa imej menjadi satu PDF.">Several images into one PDF.</p></a>
+          <a class="card tool" href="/tools/#pdf-merge"><h3 data-ms="Gabung PDF">PDF merge</h3><p data-ms="Susun fail mengikut urutan.">Join files in order.</p></a>
+          <a class="card tool" href="/tools/#pdf-compress"><h3 data-ms="Mampat PDF">PDF compress</h3><p data-ms="Mampat semula imej JPEG dalam PDF.">Recompress JPEG images in a PDF.</p></a>
+        </div>
+        <p class="center-cta" style="margin-top:1rem"><a class="btn btn-ghost" href="/tutorials/" data-ms="Lihat MO. Tutorials">See MO. Tutorials</a></p>
       </div>
     </div>
   </section>
@@ -541,11 +462,11 @@ try {
       <div class="faq reveal">
         <details class="fold">
           <summary data-ms="Adakah MO. SCANNER percuma?">Is MO. SCANNER free?</summary>
-          <div class="fold-body"><p data-ms="MO. SCANNER boleh dimuat turun tanpa akaun. Sesetengah alat pilihan menggunakan syiling MC dalam dompet setempat. Tiada langganan.">MO. SCANNER can be installed without an account. Some optional tools use MC coins in a local wallet. There is no subscription.</p></div>
+          <div class="fold-body"><p data-ms="MO. SCANNER tidak memerlukan akaun atau langganan. Dalam edisi yang menyokong iklan, eksport baharu mungkin menggunakan syiling MC dalam dompet setempat. Muat turun awam belum dibuka.">MO. SCANNER requires no account or subscription. In an ads-enabled edition, new exports may use MC coins in the local wallet. The public download is not open yet.</p></div>
         </details>
         <details class="fold">
           <summary data-ms="Bilakah pautan muat turun dibuka?">When does the download open?</summary>
-          <div class="fold-body"><p data-ms="Versi 1.0.2 telah ditandatangani dan disemak. Pautan rasmi dibuka selepas kelulusan pengedaran. Tiada tarikh dijanjikan di sini.">Version 1.0.2 is signed and checked. The official link opens after distribution approval. No date is promised here.</p></div>
+          <div class="fold-body"><p data-ms="Milestone pembangunan MO. SCANNER yang disahkan ialah v1.0.17 (kod 34), dilabel TEST. Ia bukan keluaran awam. Pautan rasmi dibuka selepas kelulusan pengedaran. Tiada tarikh dijanjikan di sini.">The verified MO. SCANNER development milestone is v1.0.17 (code 34), labelled TEST. It is not a public release. The official link opens after distribution approval. No date is promised here.</p></div>
         </details>
         <details class="fold">
           <summary data-ms="Adakah dokumen saya dimuat naik?">Are my documents uploaded?</summary>
@@ -553,7 +474,7 @@ try {
         </details>
         <details class="fold">
           <summary data-ms="Telefon apa yang disokong?">Which phones are supported?</summary>
-          <div class="fold-body"><p data-ms="Android 8.0 dan ke atas. Aplikasi disemak pada peranti kelas pertengahan dan pada versi Android yang lebih baharu.">Android 8.0 and later. The app is checked on mid-range devices and on newer Android versions.</p></div>
+          <div class="fold-body"><p data-ms="Android 8.0 dan ke atas ialah julat yang disokong pada halaman produk. Milestone pembangunan TEST semasa bukan keluaran awam.">Android 8.0 and later is the supported range shown on the product page. The current development TEST milestone is not a public release.</p></div>
         </details>
         <details class="fold">
           <summary data-ms="Bolehkah saya upah studio untuk projek saya?">Can I hire the studio for my own project?</summary>
@@ -561,7 +482,7 @@ try {
         </details>
         <details class="fold">
           <summary data-ms="Adakah iklan di laman ini?">Does this website show ads?</summary>
-          <div class="fold-body"><p data-ms="Selepas anda membenarkan kuki iklan, satu iklan paparan Opera boleh muncul pada halaman utama Cloudflare. Anda boleh menukar pilihan melalui Tetapan kuki di kaki halaman.">After you allow advertising cookies, one Opera display banner may appear on the Cloudflare homepage. You can change your choice in Cookie settings in the footer.</p></div>
+          <div class="fold-body"><p data-ms="Pengiklanan laman web dimatikan. Google AdSense hanya akan dipertimbangkan selepas kelulusan dan syarat persetujuan yang berkenaan dipenuhi.">Website advertising is off. Google AdSense is the only provider planned for this website, subject to site approval and applicable consent requirements.</p></div>
         </details>
       </div>
     </div>
@@ -573,7 +494,7 @@ try {
         <div>
           <p class="kicker" data-ms="Pertanyaan">Enquiries</p>
           <h2 data-ms="Beritahu kami apa yang anda perlukan">Tell us what you need</h2>
-          <p data-ms="Tulis mesej ringkas di sini. Butang di bawah membuka isu GitHub dengan mesej anda, kerana tiada alamat e-mel rasmi diterbitkan lagi. Tiada borang yang menyamar sebagai penghantaran.">Write a short message here. The button opens a GitHub issue with your message, because no official email address is published yet. No form pretends to send anything on its own.</p>
+          <p data-ms="Tulis mesej tidak sensitif di sini. Membuka GitHub menghantar draf dalam URL; ia hanya disiarkan selepas anda menyemak dan menghantar isu. Isu GitHub adalah awam. E-mel rasmi peribadi studio belum diterbitkan.">Write a non-sensitive message here. Opening GitHub passes the draft in a URL; it is not posted until you review and submit the issue. GitHub issues are public. No official private studio email is published yet.</p>
         </div>
       </div>
       <div class="panel enquiry reveal">
@@ -594,7 +515,7 @@ try {
           <button type="button" class="btn btn-primary" data-enquiry-open data-ms="Buka isu GitHub">Open GitHub issue</button>
           <button type="button" class="btn btn-ghost" data-enquiry-copy data-ms="Salin mesej">Copy message</button>
         </div>
-        <p class="enquiry-note" data-enquiry-note data-ms="Tiada e-mel dihantar dari laman ini. Isu GitHub adalah umum, jadi jangan masukkan dokumen peribadi.">No email is sent from this page. GitHub issues are public, so do not include private documents.</p>
+        <p class="enquiry-note" data-enquiry-note data-ms="Jangan sertakan butiran peribadi, kelayakan akaun atau dokumen peribadi. Tiada e-mel dihantar dari laman ini.">Do not include personal details, credentials or private documents. No email is sent from this page.</p>
       </div>
     </div>
   </section>
@@ -621,18 +542,18 @@ try {
         <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;align-items:center">
           <div>
             <p class="kicker">MO. SCANNER</p>
-            <h2 data-ms="Sedia untuk dikeluarkan">Ready for release</h2>
-            <p data-ms="Versi 1.0.2 telah ditandatangani dan disemak. Pautan muat turun rasmi akan dibuka di halaman ini. Tiada akaun diperlukan.">Version 1.0.2 is signed and checked. The official download link will open on this page. No account is needed.</p>
-            <p class="download-note" data-download-note tabindex="-1" data-ms="Muat turun belum dibuka. Kami akan letakkan pautan rasmi di sini apabila ia tersedia.">The download is not open yet. We will put the official link here when it is ready.</p>
+            <h2 data-ms="Menunggu kelulusan pengedaran">Awaiting distribution approval</h2>
+            <p data-ms="Milestone pembangunan yang disahkan ialah MO. SCANNER v1.0.17 (kod 34), dilabel TEST. Ia bukan keluaran awam, dan penerimaan pada peranti fizikal tidak didakwa di sini. Android 8.0 dan ke atas.">The verified development milestone is MO. SCANNER v1.0.17 (code 34), labelled TEST. It is not a public release, and physical-device acceptance is not claimed here. Android 8.0 and later.</p>
+            <p class="download-note" id="apk-status" data-download-note tabindex="-1" data-ms="Muat turun awam belum dibuka. Pengedaran memerlukan kelulusan pemilik dan tarikh keluaran belum ditetapkan.">The public download is not open yet. Distribution requires owner approval, and no release date has been set.</p>
           </div>
           <div class="download">
-            <a class="btn btn-primary" href="/apps/mo-scanner/" data-download>
+            <a class="btn btn-primary" href="#apk-status" aria-disabled="true" aria-describedby="apk-status" data-download>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
-              <span data-ms="Muat turun APK">Download APK</span> <span class="muted" style="font-weight:600" data-download-label data-ms="Akan datang">coming soon</span>
+              <span data-ms="Muat turun APK">Download APK</span> <span class="muted" style="font-weight:600" data-download-label data-ms="Belum tersedia">Unavailable</span>
             </a>
             <a class="btn btn-ghost" href="/apps/mo-scanner/install/" data-ms="Panduan pemasangan">Installation guide</a>
-            <p class="dl-line" data-ms="Versi 1.0.2 · kod 19 · 57.1 MB · Android 8.0+">Version 1.0.2 · code 19 · 57.1 MB · Android 8.0+</p>
-            <p class="mono muted" style="font-size:.76rem;margin:0;word-break:break-all">SHA-256 04077286a100a9aa116bf9c7985e8e917ab9a528bef6a1a0a370d3fb7a1e74cf</p>
+            <p class="dl-line" data-ms="TEST pembangunan v1.0.17 · kod 34 · Android 8.0+ · tiada APK awam">Development TEST v1.0.17 · code 34 · Android 8.0+ · no public APK</p>
+            <p class="mono muted" style="font-size:.76rem;margin:0">APK size and SHA-256 are published only when a public release is approved.</p>
           </div>
         </div>
       </div>
@@ -647,45 +568,6 @@ try {
   <button type="button" class="sd-nav sd-next" data-shot-step="1" aria-label="Next">›</button>
   <p class="sd-caption"><span data-shot-caption></span> <span data-shot-count class="muted"></span></p>
 </dialog>
-
-<!-- W06 mock ad placeholder. Local testing only. Hidden when live ads are on. -->
-<aside class="opera-banner" data-opera-banner hidden aria-labelledby="opera-ad-label">
-  <span id="opera-ad-label" data-ms="Iklan">Advertisement</span>
-  <ins class="adsbyopera" data-adx-slot="s16311658584896" data-adx-width="320" data-adx-height="50"></ins>
-</aside>
-
-<!-- Bilingual cookie choices. Non-blocking.
-     Shows only where prior consent is mandatory (Cloudflare country)
-     and no choice is saved. In automatic regions it stays hidden
-     and the footer "Cookie settings" link still opens the panel. -->
-<div class="consent-banner" data-consent hidden role="region" aria-label="Cookie consent">
-  <div class="wrap consent-row">
-    <p class="consent-text">
-      <strong data-ms="Kuki di laman web ini">Cookies on this website</strong>
-      <span data-ms="Kami menggunakan kuki iklan daripada Opera di halaman utama sahaja untuk menyampaikan dan mengukur iklan. Kuki ini mungkin memproses alamat IP dan butiran pelayar atau peranti anda. Laman tetap berfungsi tanpa kuki iklan.">We use advertising cookies from Opera on the homepage only to deliver and measure ads. These cookies may process your IP address and browser or device details. The site still works without advertising cookies.</span>
-      <a href="/apps/mo-scanner/privacy/" data-ms="Dasar Privasi">Privacy Policy</a>
-    </p>
-    <div class="consent-actions">
-      <button type="button" class="btn btn-ghost" data-cookie-settings data-ms="Tetapan kuki">Cookie settings</button>
-      <button type="button" class="btn btn-ghost" data-consent-choice="declined" data-ms="Tolak kuki pilihan">Reject optional cookies</button>
-      <button type="button" class="btn btn-primary" data-consent-choice="accepted" data-ms="Terima semua">Accept all</button>
-    </div>
-    <div class="cookie-panel" data-cookie-panel hidden>
-      <p class="cookie-panel-title"><strong data-ms="Tetapan kuki">Cookie settings</strong></p>
-      <label class="cookie-row">
-        <input type="checkbox" checked disabled>
-        <span><span data-ms="Kuki perlu">Essential cookies</span> <span class="muted" data-ms="(sentiasa aktif)">(always on)</span></span>
-      </label>
-      <label class="cookie-row">
-        <input type="checkbox" data-cookie-ads>
-        <span><span data-ms="Kuki iklan (Opera)">Advertising cookies (Opera)</span></span>
-      </label>
-      <div class="consent-actions">
-        <button type="button" class="btn btn-ghost" data-cookie-save data-ms="Simpan pilihan">Save my choice</button>
-      </div>
-    </div>
-  </div>
-</div>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -702,16 +584,24 @@ try {
         <ul>
           <li><a href="/apps/" data-ms="Katalog">Catalogue</a></li>
           <li><a href="/apps/mo-scanner/">MO. SCANNER</a></li>
+          <li><a href="/apps/mo-biz/">MO. BIZ</a></li>
           <li><a href="/apps/mo-scanner/install/" data-ms="Pemasangan">Installation</a></li>
         </ul>
       </div>
       <div>
         <h4 data-ms="Studio">Studio</h4>
         <ul>
-          <li><a href="#services" data-ms="Perkhidmatan">Services</a></li>
-          <li><a href="#contact" data-ms="Pertanyaan">Enquiries</a></li>
           <li><a href="/support/" data-ms="Sokongan">Support</a></li>
-          <li><a href="/apps/mo-scanner/privacy/" data-ms="Dasar privasi">Privacy policy</a></li>
+          <li><a href="/privacy/" data-ms="Privasi laman dan kuki">Website privacy &amp; cookies</a></li>
+          <li><a href="/apps/mo-scanner/privacy/" data-ms="Privasi aplikasi MO. SCANNER">MO. SCANNER app privacy</a></li>
+          <li><a href="/about/" data-ms="Tentang kami">About us</a></li>
+          <li><a href="/contact/" data-ms="Hubungi kami">Contact us</a></li>
+          <li><a href="/knowledge/" data-ms="MO. Knowledge Hub">MO. Knowledge Hub</a></li>
+          <li><a href="/tools/" data-ms="MO. Web Tools">MO. Web Tools</a></li>
+          <li><a href="/tutorials/" data-ms="MO. Tutorials">MO. Tutorials</a></li>
+          <li><a href="/journal/" data-ms="Jurnal Pembangunan">Development Journal</a></li>
+          <li><a href="/#faq" data-ms="Soalan lazim">FAQ</a></li>
+          <li><a href="/#services" data-ms="Perkhidmatan">Services</a></li>
           <li><a href="https://github.com/ariffshafie07" rel="noopener">GitHub</a></li>
         </ul>
       </div>
@@ -719,35 +609,9 @@ try {
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> MO.ARIFF AI Studio</span>
       <span data-ms="Aplikasi Android dibina di Malaysia.">Android apps built in Malaysia.</span>
-      <button type="button" class="footer-link-btn" data-consent-withdraw data-ms="Tetapan kuki">Cookie settings</button>
     </div>
   </div>
 </footer>
-
-<!-- W10 MO. Assistant. Rule-based local guide. No network, no paid API. -->
-<button class="chat-fab" type="button" data-chat-open aria-expanded="false" aria-controls="mo-chat" aria-label="Open MO. Assistant" data-ms-aria-label="Buka MO. Assistant" data-en-aria-label="Open MO. Assistant">
-  <span class="chat-fab-mark" aria-hidden="true"><img src="/assets/img/mo-ariff-logo-256.png" alt="" width="26" height="26"></span>
-  <span class="chat-fab-text">MO. Assistant</span>
-</button>
-
-<section class="chat" id="mo-chat" data-chat hidden aria-label="MO. Assistant" role="dialog" aria-modal="false">
-  <header class="chat-head">
-    <div>
-      <strong>MO. Assistant</strong>
-      <small data-ms="Panduan setempat. Bukan AI generatif.">Local guide. Not generative AI.</small>
-    </div>
-    <button type="button" class="chat-x" data-chat-close aria-label="Close" data-ms-aria-label="Tutup" data-en-aria-label="Close">×</button>
-  </header>
-  <div class="chat-log" data-chat-log role="log" aria-live="polite" aria-label="Conversation" data-ms-aria-label="Perbualan" data-en-aria-label="Conversation"></div>
-  <div class="chat-suggest" data-chat-suggest></div>
-  <form class="chat-form" data-chat-form>
-    <label class="sr-only" for="chat-input" data-ms="Tulis soalan">Type a question</label>
-    <input id="chat-input" type="text" data-chat-input autocomplete="off" maxlength="300" placeholder="Ask about apps, install, support…" data-ms-placeholder="Tanya tentang aplikasi, pemasangan, sokongan…" data-en-placeholder="Ask about apps, install, support…">
-    <button type="submit" class="chat-send" aria-label="Send" data-ms-aria-label="Hantar" data-en-aria-label="Send">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
-    </button>
-  </form>
-</section>
 
 <button class="to-top" type="button" data-top aria-label="Back to top" data-ms-aria-label="Kembali ke atas" data-en-aria-label="Back to top" hidden>
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
@@ -759,7 +623,7 @@ try {
   <a class="bn-tab is-active" href="/" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/><path d="M9.5 19v-5h5v5"/></svg><span data-ms="Utama">Home</span></a>
   <a class="bn-tab" href="/#apps" data-tab="apps"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg><span data-ms="Aplikasi">Apps</span></a>
   <a class="bn-tab" href="/#tools" data-tab="tools"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1-5.6 5L3 17.4V21h3.6l5.9-5.9a4 4 0 0 0 5-5.6l-3.2 3.2-2.6-.7-.7-2.6 3.5-2.9z"/></svg><span data-ms="Alatan">Tools</span></a>
-  <button class="bn-tab" type="button" data-tab="assistant" data-tab-assistant aria-label="Open MO. Assistant" data-ms-aria-label="Buka MO. Assistant" data-en-aria-label="Open MO. Assistant"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.8A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span data-ms="Pembantu">Assistant</span></button>
+  <button class="bn-tab" type="button" data-tab="assistant" data-tab-assistant aria-label="Open MOCI assistant" data-ms-aria-label="Buka pembantu MOCI" data-en-aria-label="Open MOCI assistant"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.8A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span data-ms="Pembantu">Assistant</span></button>
   <button class="bn-tab" type="button" data-tab="more" data-more-open aria-expanded="false" aria-label="More options" data-ms-aria-label="Pilihan lain" data-en-aria-label="More options"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/></svg><span data-ms="Lain-lain">More</span></button>
 </nav>
 
@@ -767,15 +631,21 @@ try {
 
 <!-- W11 More sheet -->
 <section class="more-sheet" data-sheet data-more-sheet aria-hidden="true" aria-label="More options" data-ms-aria-label="Pilihan lain" data-en-aria-label="More options">
-  <div class="more-lang" data-more-lang><span data-ms="Bahasa">Language</span><span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></span></div>
-<div class="more-lang" data-more-lang><span data-ms="Bahasa">Language</span><span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></span></div>
+  
+
 <h2 data-ms="Lain-lain">More</h2>
+  <div class="more-lang" data-more-lang><span data-ms="Bahasa">Language</span><span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></span></div>
   <div class="more-list">
-    <a class="more-item" href="/#studio"><span data-ms="Studio">Studio</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/knowledge/"><span>MO. Knowledge Hub</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/journal/"><span data-ms="Jurnal Pembangunan">Development Journal</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/tools/"><span data-ms="MO. Web Tools">MO. Web Tools</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/tutorials/"><span data-ms="MO. Tutorials">MO. Tutorials</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/privacy/"><span data-ms="Privasi laman dan kuki">Website privacy &amp; cookies</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/about/"><span data-ms="Tentang Kami">About us</span><span class="chev" aria-hidden="true">›</span></a>
     <a class="more-item" href="/#services"><span data-ms="Perkhidmatan">Services</span><span class="chev" aria-hidden="true">›</span></a>
     <a class="more-item" href="/#faq">FAQ<span class="chev" aria-hidden="true">›</span></a>
     <a class="more-item" href="/support/"><span data-ms="Sokongan">Support</span><span class="chev" aria-hidden="true">›</span></a>
-    <a class="more-item" href="/#contact"><span data-ms="Pertanyaan">Enquiry</span><span class="chev" aria-hidden="true">›</span></a>
+    <a class="more-item" href="/contact/"><span data-ms="Hubungi Kami">Contact us</span><span class="chev" aria-hidden="true">›</span></a>
     <button class="more-item" type="button" data-search-open><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-ms="Cari di laman ini">Search this site</span><span class="chev" aria-hidden="true">›</span></button>
     <button class="more-item" type="button" data-install-open><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-ms="Pasang aplikasi">Install app</span><span class="chev" aria-hidden="true">›</span></button>
   </div>

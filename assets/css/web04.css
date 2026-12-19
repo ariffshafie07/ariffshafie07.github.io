@@ -1,0 +1,20 @@
+/* WEB04.1: only dedicated information pages. Inherits existing studio styling. */
+.info-wrap { max-width: 860px; }
+.info-page { padding-top: clamp(2rem, 5vw, 4rem); }
+.info-page h1 { margin: 0 0 1rem; font-size: clamp(2rem, 4.8vw, 3.1rem); line-height: 1.14; }
+.info-page > .wrap > .lede { max-width: 68ch; margin: 0 0 2rem; }
+.info-stack { display: grid; gap: 1.1rem; }
+.info-panel { padding: clamp(1.15rem, 3vw, 1.9rem); overflow-wrap: anywhere; }
+.info-panel h2 { margin: 0 0 .85rem; font-size: clamp(1.2rem, 2.8vw, 1.5rem); line-height: 1.3; }
+.info-panel p { line-height: 1.7; }
+.info-panel p:last-child { margin-bottom: 0; }
+.info-panel .actions { margin-top: 1.1rem; }
+.info-panel .enquiry { padding: 0; margin-top: 1rem; background: none; border: 0; box-shadow: none; }
+.info-panel .enquiry::before { display: none; }
+.info-panel .info-note { color: var(--silver-2); border-left: 2px solid var(--cyan); padding-left: .8rem; margin-top: 1.25rem; }
+.info-links { display: grid; gap: .55rem; margin-top: .9rem; }
+.info-links a { color: var(--cyan-soft); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) {
+  .info-panel .actions { flex-direction: column; align-items: stretch; }
+  .info-panel .actions a { justify-content: center; text-align: center; }
+}

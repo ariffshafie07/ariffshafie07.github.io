@@ -512,19 +512,3 @@ html.leaving body { opacity: 0; transition: opacity .18s ease; }
 @media print {
   .chat, .chat-fab, .to-top, .intro, .logo-ring, .logo-sweep, .logo-shade, .logo-sheen, .logo-tint, .logo-rim, .logo-shadow, .logo-pulse, .logo-shine { display: none !important; }
 }
-
-/* ---------------- W10 fixes: cookie banner fit + chat clearance ---------------- */
-.consent-actions { row-gap: .45rem; }
-@media (max-width: 760px) {
-  .consent-row { gap: .5rem; }
-  .consent-text { flex-basis: 100%; font-size: .8rem; }
-  .consent-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
-  .consent-actions .btn { width: 100%; padding: .5rem .6rem; font-size: .8rem; text-align: center; }
-  .consent-actions .btn.btn-primary { grid-column: 1 / -1; order: -1; }
-}
-body.consent-open .chat-fab { bottom: 5.4rem; }
-body.consent-open .to-top { bottom: 9.6rem; }
-@media (max-width: 760px) {
-  body.consent-open .chat-fab { bottom: 9.4rem; }
-  body.consent-open .to-top { bottom: 13.6rem; }
-}

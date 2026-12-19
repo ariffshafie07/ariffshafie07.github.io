@@ -21,21 +21,3 @@
   [data-w114-view="home"] .hero-art{width:min(100%,14rem);min-height:0;margin-inline:auto}
   .quick-grid{gap:.28rem}
 }
-
-/* One fixed-size inline advertisement, separated from app controls. */
-.opera-banner {
-  margin: 24px auto;
-  width: 320px;
-  max-width: 100%;
-  text-align: center;
-  font-size: .75rem;
-  color: #b8c1d0;
-}
-.opera-banner > span { display: block; margin-bottom: 6px; }
-.opera-banner > ins {
-  display: inline-block;
-  vertical-align: top;
-  width: 320px;
-  height: 50px;
-  overflow: hidden;
-}
